@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:07.455Z",
+  "url": "https://www.printables.com/model/357429-gondola-car-dragon-railway",
+  "print": {
+    "id": "357429",
+    "name": "Gondola Car - Dragon Railway",
+    "slug": "gondola-car-dragon-railway",
+    "summary": "Scale model of a Gondola car",
+    "description": "<h4>Gondola Car - Dragon Railway</h4><p>1/64 Scale</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/357429/rich_content/739c4fdf-dd65-4419-9412-14c2ccd98495/1.png#%7B%22uuid%22%3A%225d0d3081-488f-436d-bd9b-c773505fc791%22%2C%22w%22%3A3295%2C%22h%22%3A1863%7D\"></figure><h5>Assembly Manual:</h5><p><a href=\"https://docs.google.com/presentation/d/102VrKlGLoD_NahUVsSfriT2jJ1hHsR2ZKuGsm1vku_k/\"><strong>Google docs</strong></a></p><h5><strong>You will also need:</strong></h5><ul><li><a href=\"https://www.printables.com/model/1184508-bogie-freight-v1-dragon-railway\"><strong>Freight Bogie V1</strong></a></li><li><a href=\"https://www.printables.com/model/346775\"><strong>Auto Coupler V1</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p><figure class=\"media\"><oembed url=\"https://youtu.be/SFDSUE1-vPA\"></oembed></figure>",
+    "firstPublish": "2023-01-03T04:41:37.900452+00:00",
+    "datePublished": "2025-06-07T09:03:43.954395+00:00",
+    "modified": "2025-06-07T09:03:43.969887+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/357429/images/3028598_d469a8ea-cd7f-4b9d-abd7-a5a243501fa5/gondola-car.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/357429/images/3028598_d469a8ea-cd7f-4b9d-abd7-a5a243501fa5/gondola-car.jpg"
+      },
+      {
+        "filePath": "media/prints/357429/images/3028686_64ec901a-65ba-4506-b53f-5eaea72bdca1/pxl_20221225_102628585.jpg"
+      },
+      {
+        "filePath": "media/prints/357429/images/3028687_0c13b01e-dc89-4e63-801b-79b7fb733ad4/pxl_20221225_102617843.jpg"
+      },
+      {
+        "filePath": "media/prints/357429/images/3028685_ccf9bb8e-aa4a-465e-afe2-54ddf51e6802/pxl_20221225_102620641.jpg"
+      }
+    ],
+    "likesCount": 146,
+    "downloadCount": 1180,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

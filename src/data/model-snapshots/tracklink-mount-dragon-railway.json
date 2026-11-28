@@ -1,0 +1,42 @@
+{
+  "fetchedAt": "2026-11-28T21:17:10.015Z",
+  "url": "https://www.printables.com/model/1241228-tracklink-mount-dragon-railway",
+  "print": {
+    "id": "1241228",
+    "name": "TrackLink Mount - Dragon Railway",
+    "slug": "tracklink-mount-dragon-railway",
+    "summary": "Mount for the TrackLink PCB",
+    "description": "<h3><strong>TrackLink V2 - Advanced Controller for Model Trains</strong></h3><p><strong>Check out </strong><a href=\"https://oshwlab.com/rambros/rambros-tracklink\"><strong>OSHWLab</strong></a></p><p><strong>Buy </strong><a href=\"https://www.elecrow.com/store/RamBros3D\"><strong>Electronic Kits</strong></a></p><p>Mount &nbsp;can be glude to the chassis or the body of the locomotive</p><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our </strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p>",
+    "firstPublish": "2025-03-24T10:41:32.922278+00:00",
+    "datePublished": "2025-03-24T10:50:41.839817+00:00",
+    "modified": "2025-03-24T10:50:41.860295+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/1edba186-3b40-48cc-973e-376dfdb151b2/images/9303796_ffad2aad-d549-4304-877a-661004608c85_adce012d-81ae-4c0e-b866-7e86ec5ef511/tracklink-mount-front.png"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/1edba186-3b40-48cc-973e-376dfdb151b2/images/9303796_ffad2aad-d549-4304-877a-661004608c85_adce012d-81ae-4c0e-b866-7e86ec5ef511/tracklink-mount-front.png"
+      },
+      {
+        "filePath": "media/prints/e20be028-dcfb-4d28-855d-8626555661fe/images/9303795_2840763f-5a6b-43d0-9f68-f11ee13cec6b_8f502e36-cb17-479e-abe8-1a2d2c9067e5/tracklink-mount-rear.png"
+      },
+      {
+        "filePath": "media/prints/da82e137-5360-409c-9c01-5e846d3a9910/images/9303811_73425230-4683-495a-8b51-4e08717c5f29_af984d42-10c7-4cb8-8c23-88c9f5024e7a/e6b244b0b9034f1f92d22b092d0c0734.png"
+      },
+      {
+        "filePath": "media/prints/f11a319b-2c14-4dfe-ae17-dfc8f4b4f508/images/9303810_bdfbd93a-252e-47b2-83ba-ad0d4dfa3097_95a5ced8-1146-4faf-9928-efab32f2be1d/09747569697941e3b2b6fa851913480d.jpg"
+      },
+      {
+        "filePath": "media/prints/7bea0ef8-38c5-483d-a868-0c4e7eb775e6/images/9303812_c1ac150d-7c4a-4f7f-a125-acb3d14e5bfc_f32b34b8-5fcc-4daa-be9e-e463e8d1ff15/f0318ee23d0a4c25a6beae6421cbe810.png"
+      }
+    ],
+    "likesCount": 14,
+    "downloadCount": 110,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

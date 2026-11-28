@@ -1,0 +1,33 @@
+{
+  "fetchedAt": "2026-11-28T21:17:13.186Z",
+  "url": "https://www.printables.com/model/389142-easyrailer-train-placement-tool-for-dragon-railway",
+  "print": {
+    "id": "389142",
+    "name": "EasyRailer - Train placement tool for Dragon Railway",
+    "slug": "easyrailer-train-placement-tool-for-dragon-railway",
+    "summary": "EasyRailer - the ultimate solution for seamless train placement on your 3D printed model tracks.",
+    "description": "<figure class=\"image image-style-align-center\"><img src=\"https://media.printables.com/media/prints/389142/rich_content/d6118b5d-048d-4fc3-b4b7-9e932169cac5/railer-gp7-demo-opti8.gif#%7B%22uuid%22%3A%229c9c196a-d97a-45db-bda2-b483343afcee%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><p><strong>\"Say goodbye to frustrating train placement and hello to easy, precise track alignment with this user-friendly design\"</strong></p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/389142/rich_content/1287629e-de20-4d9c-a87b-047c84bfcdef/railer-compare-opti.gif#%7B%22uuid%22%3A%2267b871e1-69ae-4080-9dbc-93a4e26507aa%22%2C%22w%22%3A480%2C%22h%22%3A360%7D\"></figure><p>Haha! At first, this is something which you would see as something unecessary. But this really makes train placement a breeze. You just have to place the model on the Railer and slide it; The train automagically aligns itself on the track</p><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5>Print Settings:</h5><p>Cura Files (or)</p><ul><li>Supports not required, bridging is enough; use 100% fan during bridging</li><li>0.2mm layer height</li></ul>",
+    "firstPublish": "2023-02-04T17:04:23.723256+00:00",
+    "datePublished": "2025-03-24T09:57:55.808416+00:00",
+    "modified": "2025-03-24T09:57:55.826130+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/389142/images/3255200_20ad6627-5d34-4899-99f8-f7370f945e80/railer_poster_51.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/389142/images/3255200_20ad6627-5d34-4899-99f8-f7370f945e80/railer_poster_51.jpg"
+      },
+      {
+        "filePath": "media/prints/389142/images/3255135_d46f9f64-6a8f-4d55-887c-175637f9aff1/pxlr_20230124e.jpg"
+      }
+    ],
+    "likesCount": 82,
+    "downloadCount": 496,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

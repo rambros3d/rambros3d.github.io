@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-11-28T21:17:14.238Z",
+  "url": "https://www.printables.com/model/984558-kawai-tsugite-puzzle-box",
+  "print": {
+    "id": "984558",
+    "name": "Kawai Tsugite Puzzle Box",
+    "slug": "kawai-tsugite-puzzle-box",
+    "summary": "Puzzle box with Kawai Tsugite joints",
+    "description": "<p>We were fascinated by <strong>Kawai Tsugite (Japanese Wood Joint). </strong>So we designed a puzzle box with it.</p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p>",
+    "firstPublish": "2024-08-26T13:21:39.580989+00:00",
+    "datePublished": "2025-03-19T11:15:05.384284+00:00",
+    "modified": "2025-03-19T11:15:05.405576+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution  — Noncommercial  —  Share Alike"
+    },
+    "image": {
+      "filePath": "media/prints/984558/images/7503697_a66b0d68-0172-4e1b-8be3-5e9c75091d0b_0d9a6cbc-f4ac-4328-b7e2-66cf2a5b14f0/kawai-tsugite-puzzle-box-thumb-1.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/984558/images/7503697_a66b0d68-0172-4e1b-8be3-5e9c75091d0b_0d9a6cbc-f4ac-4328-b7e2-66cf2a5b14f0/kawai-tsugite-puzzle-box-thumb-1.jpg"
+      },
+      {
+        "filePath": "media/prints/984558/images/7503704_9f08eb26-ab40-4cd7-8b55-a7d4ed6ed6bb_6a21eb76-00d4-425b-a87e-a672f6e6629a/pxl_20240824_115852655.jpg"
+      },
+      {
+        "filePath": "media/prints/984558/images/7503701_267d4651-b9f6-4c05-b966-1ed9e2f4153b_75a98c85-2d94-4471-9029-0d7b04e9d32a/pxl_20240824_120011477.jpg"
+      },
+      {
+        "filePath": "media/prints/984558/images/7503700_5df1c782-e267-4884-9ab6-d58dac36a229_5e58345a-6416-4037-af7c-a3127bac17e0/pxl_20240824_120050370.jpg"
+      },
+      {
+        "filePath": "media/prints/984558/images/7503702_eaf8be6b-3e83-4b8f-93da-6c26d017f133_fb1694c6-cb77-4b18-b282-0eee4a0672a9/pxl_20240824_115900145.jpg"
+      },
+      {
+        "filePath": "media/prints/984558/images/7503699_3bc86523-047a-4fc4-9965-6350148370a2_794f0946-e05a-4a2f-9d1c-5cffb9fe998c/pxl_20240824_115923562.jpg"
+      }
+    ],
+    "likesCount": 29,
+    "downloadCount": 98,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

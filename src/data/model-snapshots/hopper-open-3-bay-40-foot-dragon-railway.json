@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:17:02.492Z",
+  "url": "https://www.printables.com/model/1312084-hopper-open-3-bay-40-foot-dragon-railway",
+  "print": {
+    "id": "1312084",
+    "name": "Hopper Open 3 Bay 40 Foot - Dragon Railway",
+    "slug": "hopper-open-3-bay-40-foot-dragon-railway",
+    "summary": "Scale model of a 3 Bay 40 Foot Open Hopper",
+    "description": "<h4>Hopper Open 3 Bay 40 Foot - Dragon Railway</h4><p>1/64 Scale</p><p><strong>Assembly Manual:</strong></p><p><a href=\"https://docs.google.com/presentation/d/1K8C1D5eAiSZlDO6E9yYymSlIELZMjNO7P3KjCOuWU4k/edit?usp=sharing\"><strong>Google docs</strong></a></p><p><strong>You will also need:</strong></p><ul><li><a href=\"https://www.printables.com/model/1312036-bogie-freight-1750-840-dragon-railway\"><strong>Freight Bogie 1750 840</strong></a></li><li><a href=\"https://www.printables.com/model/1093272-auto-coupler-v2-dragon-railway\"><strong>Auto Coupler V2</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our </strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><p><strong>Print Settings:</strong></p><p>Cura 3MF file</p>",
+    "firstPublish": "2025-05-30T12:23:48.509619+00:00",
+    "datePublished": "2025-06-07T09:08:43.490575+00:00",
+    "modified": "2025-06-07T09:08:43.503987+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/7452cbf5-071d-453b-8f55-b48c391b8549/images/9899221_8a254606-b5f0-4733-b47c-95e2f0ef892d_e2935645-f0d0-44be-a1e3-55c6c57422b7/2025-05-15_d9319e1e6853a.webp"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/7452cbf5-071d-453b-8f55-b48c391b8549/images/9899221_8a254606-b5f0-4733-b47c-95e2f0ef892d_e2935645-f0d0-44be-a1e3-55c6c57422b7/2025-05-15_d9319e1e6853a.webp"
+      },
+      {
+        "filePath": "media/prints/6570e4d2-1f90-4bf7-a78e-3888d3e01582/images/9899220_7e471d1a-de5a-484d-a30c-547d703234b8_fa1a8256-19e2-4f98-89a0-23b379b8c757/2025-05-15_ef327ebed9d73.webp"
+      },
+      {
+        "filePath": "media/prints/7eff2b65-9d54-4cce-b786-dc6a214c709b/images/9899219_cb613d50-99d4-496d-9b7f-bfea26e15537_b7f6f5c5-b6fe-4058-8f83-96d0afa9ac8a/2025-05-15_fee542f17058a.webp"
+      }
+    ],
+    "likesCount": 17,
+    "downloadCount": 209,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

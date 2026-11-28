@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:07.772Z",
+  "url": "https://www.printables.com/model/356543-tanker-car-dragon-railway",
+  "print": {
+    "id": "356543",
+    "name": "Tanker Car - Dragon Railway",
+    "slug": "tanker-car-dragon-railway",
+    "summary": "Scale model of a Tanker car",
+    "description": "<h4>Tanker Car - Dragon Railway</h4><p>1/64 Scale</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/356543/rich_content/1537724b-9350-419c-bf66-fe320088551b/a1.png#%7B%22uuid%22%3A%2266cac99e-1f8b-4094-ac58-8fceaf62c6f5%22%2C%22w%22%3A800%2C%22h%22%3A441%7D\"></figure><h5>Assembly Manual:</h5><p><a href=\"https://docs.google.com/presentation/d/1amTaQcBqJWaaYxetjwK-Y26eBoXR3GLliDiPafnYE5A\"><strong>Google docs</strong></a></p><h5><strong>You will also need:</strong></h5><ul><li><a href=\"https://www.printables.com/model/1184508-bogie-freight-v1-dragon-railway\"><strong>Freight Bogie V1</strong></a></li><li><a href=\"https://www.printables.com/model/346775\"><strong>Auto Coupler V1</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p><figure class=\"media\"><oembed url=\"https://youtu.be/SFDSUE1-vPA\"></oembed></figure>",
+    "firstPublish": "2023-01-02T16:24:38.367642+00:00",
+    "datePublished": "2025-06-07T09:03:36.487438+00:00",
+    "modified": "2025-06-07T09:03:36.501313+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/356543/images/3022665_8c8e8603-ac22-4cff-a638-3a5411a6b0bd/tanker-car.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/356543/images/3022665_8c8e8603-ac22-4cff-a638-3a5411a6b0bd/tanker-car.jpg"
+      },
+      {
+        "filePath": "media/prints/356543/images/3024622_c977bdb7-fdbc-4774-9dc1-7a971a17f45b/pxl_20221225_102708023.jpg"
+      },
+      {
+        "filePath": "media/prints/356543/images/3024623_ff898644-099d-4bb5-9732-d0b1f2243726/pxl_20221225_102714525.jpg"
+      },
+      {
+        "filePath": "media/prints/356543/images/3024624_ef9b558f-9db1-4595-9488-255563a306d0/pxl_20221225_102718215.jpg"
+      }
+    ],
+    "likesCount": 169,
+    "downloadCount": 1249,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

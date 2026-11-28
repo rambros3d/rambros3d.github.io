@@ -1,0 +1,106 @@
+---
+import ProjectCard from '../../components/ProjectCard.astro';
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import { loadModels } from '../../lib/models.ts';
+
+const models = await loadModels();
+---
+
+<LandingLayout
+	title="Models | RamBros 3D"
+	description="Open-source 3D printable scale models with build notes and source files."
+	docsLink="/home/"
+>
+	<section class="py-16 px-4">
+		<div class="max-w-5xl mx-auto">
+			<div class="text-center mb-10">
+				<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Printable Models</p>
+				<h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">3D Printable Models</h1>
+				<p class="text-base-content/60 mt-3 max-w-2xl mx-auto">
+					Printable scale models, mechanisms and tools published by RamBros.
+				</p>
+			</div>
+			<div class="flex flex-col sm:flex-row gap-3 mb-6">
+				<label class="flex-1 text-sm">
+					<span class="block mb-1 text-base-content/60">Search models</span>
+					<input id="models-search" type="search" placeholder="Name, summary or id" autocomplete="off" class="input input-bordered w-full" />
+				</label>
+				<label class="text-sm sm:w-64">
+					<span class="block mb-1 text-base-content/60">Sort by</span>
+					<select id="models-sort" class="select select-bordered w-full">
+						<option value="updated">Updated, newest first</option>
+						<option value="created">Created, newest first</option>
+					</select>
+				</label>
+			</div>
+			<p id="models-no-match" class="text-center text-base-content/60 py-8" hidden>No models match the current search.</p>
+			<div id="models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+				{models.map((model) => (
+					<ProjectCard
+						href={`/models/${model.model_id}`}
+						project_name={model.model_name}
+						summary={model.summary}
+						thumbnail={model.thumbnail}
+						project_id={model.model_id}
+						createdAt={model.createdAt}
+						updatedAt={model.updatedAt}
+					/>
+				))}
+			</div>
+		</div>
+	</section>
+</LandingLayout>
+
+<style is:global>
+	[data-project-name][hidden] { display: none !important; }
+</style>
+
+<script is:inline>
+	(() => {
+		const grid = document.getElementById('models-grid');
+		const search = document.getElementById('models-search');
+		const sort = document.getElementById('models-sort');
+		const empty = document.getElementById('models-no-match');
+		if (!grid || !search || !sort || !empty) return;
+		const cards = Array.from(grid.querySelectorAll('[data-project-name]'));
+
+		/* models-order-start */
+		function modelsOrder(items, query, sortKey) {
+			const needle = String(query || '').trim().toLowerCase();
+			const matching = items.filter((item) => {
+				const fields = [item.dataset.projectName, item.dataset.summary, item.dataset.projectId];
+				return fields.some((value) => String(value || '').toLowerCase().includes(needle));
+			});
+			const dateKey = sortKey === 'created' ? 'created' : 'updated';
+			const dateOf = (item) => {
+				const value = item.dataset[dateKey];
+				if (!value) return null;
+				const time = new Date(value).getTime();
+				return Number.isNaN(time) ? null : time;
+			};
+			return matching.sort((a, b) => {
+				const aDate = dateOf(a);
+				const bDate = dateOf(b);
+				if (aDate === null && bDate !== null) return 1;
+				if (bDate === null && aDate !== null) return -1;
+				if (aDate !== null && bDate !== null && aDate !== bDate) return bDate - aDate;
+				return String(a.dataset.projectName || '').localeCompare(String(b.dataset.projectName || ''));
+			});
+		}
+		/* models-order-end */
+
+		function apply() {
+			const visible = modelsOrder(cards, search.value, sort.value);
+			const visibleSet = new Set(visible);
+			for (const card of cards) card.hidden = !visibleSet.has(card);
+			empty.hidden = visible.length > 0;
+			const fragment = document.createDocumentFragment();
+			for (const card of visible) fragment.appendChild(card);
+			for (const card of cards) if (!visibleSet.has(card)) fragment.appendChild(card);
+			grid.appendChild(fragment);
+		}
+		search.addEventListener('input', apply);
+		sort.addEventListener('change', apply);
+		apply();
+	})();
+</script>

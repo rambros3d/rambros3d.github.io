@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "refresh:hardware": "node scripts/refresh-hardware.mjs",
+    "refresh:models": "node scripts/refresh-models.mjs",
     "astro": "astro"
   },
   "dependencies": {

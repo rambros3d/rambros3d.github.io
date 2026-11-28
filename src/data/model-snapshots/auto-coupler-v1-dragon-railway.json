@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:16:58.439Z",
+  "url": "https://www.printables.com/model/346775-auto-coupler-v1-dragon-railway",
+  "print": {
+    "id": "346775",
+    "name": "Auto Coupler V1 - Dragon Railway",
+    "slug": "auto-coupler-v1-dragon-railway",
+    "summary": "Automatic Coupler with easy release mechanism",
+    "description": "<h3>AutoCoupler - Dragon Railway</h3><p>1/64 Scale</p><p>Automatic coupler designed for 3D printed model trains. The coupling can be disengaged with very little force.</p><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img></figure><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/346775/rich_content/78806d39-4271-4c78-8bb4-b8d7f0c4be5c/autocoupler1.gif#%7B%22uuid%22%3A%22e9cecd96-9398-47cc-b507-b6f1ba1cd9b6%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><h5><strong>Assembly Manual:</strong></h5><ul><li><a href=\"https://docs.google.com/presentation/d/1HCa2KOX2yyTP7SEmd7yx5nFiLvS1uLYHvnnm2TKEdmc/edit?usp=sharing\"><strong>Google docs</strong></a></li></ul><figure class=\"image image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/346775/rich_content/725a93fa-a611-4892-8d76-1c7c2d683462/dragon-auto-coupler-v1.jpg#%7B%22uuid%22%3A%228a68beb2-1e2a-4a66-947b-f4000bf30b09%22%2C%22w%22%3A810%2C%22h%22%3A540%7D\"></figure><p>&nbsp;</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/346775/rich_content/bcfee7ca-f9ad-4706-bf92-10dca4f8ae8d/teaser2.gif#%7B%22uuid%22%3A%224e486dfa-41b6-46bb-aa87-415706d6322a%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><h5><strong>Hardware required:</strong></h5><ul><li>M2 4mm screw per each coupler</li></ul><h5><strong>Used by:</strong></h5><p>All Dragon Railway Locomotives and Wagons</p><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print Settings:</strong><br>Cura Files (or)</h5><ul><li>Layer Height - 0.1mm</li><li>Wall Thickness - 0.4mm</li><li>Top Bottom Thickness - 0.8mm</li><li>Build Plate Adhesion - Raft</li><li>Supports - Buildplate only</li><li>Bridging Enabled</li><li>Colling 100%</li></ul>",
+    "firstPublish": "2022-12-29T06:40:24.756530+00:00",
+    "datePublished": "2025-06-09T06:39:35.583438+00:00",
+    "modified": "2025-06-09T06:39:35.598256+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution  — Share Alike"
+    },
+    "image": {
+      "filePath": "media/prints/c2a849bd-fb1c-4776-89d2-6a35cc1de82f/images/9905126_dd18f0ca-0ba3-4e5a-9cdb-7e632ce2df36_216b4fc2-542f-4552-98fa-c85a4e9099b6/prespective-copy.png"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/c2a849bd-fb1c-4776-89d2-6a35cc1de82f/images/9905126_dd18f0ca-0ba3-4e5a-9cdb-7e632ce2df36_216b4fc2-542f-4552-98fa-c85a4e9099b6/prespective-copy.png"
+      },
+      {
+        "filePath": "media/prints/346775/images/8342766_54aae995-2801-43f8-a266-ae741599121a_f7338b24-f651-486a-a340-bbfb9a6203e2/coupler-transparent-1.png"
+      },
+      {
+        "filePath": "media/prints/346775/images/8342773_f5b8f588-1925-4341-bfcc-fb2b68ddc091_2cb75f5a-d10d-4018-acbd-cf5eb22c3560/locomotive-coupler.png"
+      }
+    ],
+    "likesCount": 94,
+    "downloadCount": 1154,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

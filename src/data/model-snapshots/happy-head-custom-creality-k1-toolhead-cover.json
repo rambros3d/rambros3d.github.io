@@ -1,0 +1,51 @@
+{
+  "fetchedAt": "2026-11-28T21:16:53.263Z",
+  "url": "https://www.printables.com/model/1776447-happy-head-custom-creality-k1-toolhead-cover",
+  "print": {
+    "id": "1776447",
+    "name": "Happy Head (Custom creality K1 toolhead cover)",
+    "slug": "happy-head-custom-creality-k1-toolhead-cover",
+    "summary": "Toolhead with increased cooling capacity with 5015 cooling fan for creality's K series printers",
+    "description": "<h3><strong>Happy Head</strong></h3><p>Powerful cooling toolhead for creality's K1 series printers.</p><p>Built using 5015 blower fan</p><h5><br><strong>Assembly:</strong>&nbsp;</h5><p>Cut the mounting ears of the fan flush with the body (do not cut the clips) and snap the fan into the head and ensure all clips are locked</p><h5><strong>Print Settings:</strong></h5><p>Material &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: PETG<br>Layer Height&nbsp; &nbsp; : 0.1mm<br>Wall thickness : 0.8mm (2mm for mouth)<br>Infill &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 10%<br>Support &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: use the included support</p><p><strong>If you are happy, </strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p>",
+    "firstPublish": "2026-07-10T14:04:46.357802+00:00",
+    "datePublished": "2026-10-14T09:18:29.178957+00:00",
+    "modified": "2026-10-14T09:18:29.198836+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/36892a2d-90b5-4a6a-b8c1-7c33bdce9738/images/13314250_5bc8dc26-caab-4642-bdc9-a2adff0013b7_34a74442-11b8-4c6f-b437-3ae0dc191c51/img_20260709_150741643.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/36892a2d-90b5-4a6a-b8c1-7c33bdce9738/images/13314250_5bc8dc26-caab-4642-bdc9-a2adff0013b7_34a74442-11b8-4c6f-b437-3ae0dc191c51/img_20260709_150741643.jpg"
+      },
+      {
+        "filePath": "media/prints/d8741ca7-75a5-41ca-b0b5-73df31538cc9/images/13314244_3e2b9d29-90f5-44ef-8d98-95a8da24a1cf_d1dc9246-2771-4bc8-8e29-48691867a3af/img_20260709_145934386.jpg"
+      },
+      {
+        "filePath": "media/prints/971dfe0d-9e73-4f5d-b844-efa1011b64d3/images/13314245_2446990b-882d-4f1b-a44c-8649fe3bae26_900a60f9-276b-4e78-b742-be9dd6ab1c59/img_20260709_145940536.jpg"
+      },
+      {
+        "filePath": "media/prints/cee93eb0-987e-4f21-87ea-f227312b0587/images/13314246_9140a6f2-9451-47d5-9578-a69749e91162_dbe5c4fc-55b9-4f73-ad6e-65c1cdc803ab/img_20260709_150102769.jpg"
+      },
+      {
+        "filePath": "media/prints/d50055fe-e6e1-4e28-b17b-5e6e15676622/images/13314247_850cec8b-247e-4c55-a069-40920b418223_f6947188-38bb-4d41-bd7d-6f44f5515696/img_20260709_150112634.jpg"
+      },
+      {
+        "filePath": "media/prints/cfb5518f-8954-40fb-9adb-6de7e2281c00/images/13314249_9e4248a9-3120-4a22-9d3c-7970d410ee29_56d4185c-5263-4488-8c7b-b5b066ee5579/img_20260709_150812396.jpg"
+      },
+      {
+        "filePath": "media/prints/7d49df97-f728-4adb-92e5-ca110fb980fc/images/13314243_b9983570-e6e4-4ef9-8198-47bca8032545_804db596-dc1c-446a-816e-6c764601c319/img_20260709_145249612.jpg"
+      },
+      {
+        "filePath": "media/prints/692ca8ca-1deb-4638-b47e-4565191d4fc3/images/13314248_54fa771b-8145-418d-8f42-01ea131d07aa_f3bc9779-0d5d-444d-b7b1-03431f72ea99/img_20260709_145237733.jpg"
+      }
+    ],
+    "likesCount": 5,
+    "downloadCount": 17,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

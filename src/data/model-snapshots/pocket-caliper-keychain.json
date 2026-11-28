@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:17:12.205Z",
+  "url": "https://www.printables.com/model/478464-pocket-caliper-keychain",
+  "print": {
+    "id": "478464",
+    "name": "Pocket Caliper Keychain",
+    "slug": "pocket-caliper-keychain",
+    "summary": "This small caliper keychain is a handy tool that can measure with a least count of 0.1mm",
+    "description": "<p>This <strong>small caliper keychain</strong> is a handy tool that can measure with a <strong>least count of 0.1mm</strong>. It is perfect for <strong>on-the-go</strong> measurements of small objects, and can easily fit in your pocket or attach to your keys.</p><p>The model is <strong>easy to print and assemble</strong>, and includes visible markings and a sliding jaw for accurate readings. Print one for yourself or as a useful gift for anyone who needs precision measurements on the fly!</p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Recommended Slicer: Cura</strong></h5><ul><li>Line Width: 0.4mm</li><li>Wall Thickness:0.8mm</li><li>Infill: 100%</li><li>Layer Height: 0.1mm</li><li>Build Plate Adhesion: Raft With 0.2mm Airgap</li><li>Support: Touching Buildplate With Roof</li><li>Change Colour Accordingly</li><li>3MF files include Cura print settings also</li></ul>",
+    "firstPublish": "2023-05-11T11:54:20.667634+00:00",
+    "datePublished": "2025-03-24T09:58:29.328797+00:00",
+    "modified": "2025-03-24T09:58:29.346478+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution  — Noncommercial  —  Share Alike"
+    },
+    "image": {
+      "filePath": "media/prints/478464/images/3912945_ceae0dd3-fa69-494f-b090-a8f0344f0383/pocket-caliper-keychain-3.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/478464/images/3912945_ceae0dd3-fa69-494f-b090-a8f0344f0383/pocket-caliper-keychain-3.jpg"
+      },
+      {
+        "filePath": "media/prints/478464/images/3912908_0907f19d-61b8-4fd0-aebf-286a6260ae1d/pocket-caliper-keychain-1.jpg"
+      },
+      {
+        "filePath": "media/prints/478464/images/3912907_e0bbf8af-c3d8-4de6-8651-b19cf1cce760/pocket-caliper-keychain-2.jpg"
+      }
+    ],
+    "likesCount": 194,
+    "downloadCount": 540,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

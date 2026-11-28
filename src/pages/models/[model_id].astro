@@ -1,0 +1,169 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import { formatModelDate, loadModels } from '../../lib/models.ts';
+
+export async function getStaticPaths() {
+  const models = await loadModels();
+  return models.map((model) => ({
+    params: { model_id: model.model_id },
+    props: { model },
+  }));
+}
+
+const { model } = Astro.props;
+const sources = [
+  { label: 'Printables', url: model.printables },
+  { label: 'MakerWorld', url: model.makerworld },
+  { label: 'Thingiverse', url: model.thingiverse },
+].filter((source) => Boolean(source.url));
+---
+
+<LandingLayout
+  title={`${model.model_name} | RamBros 3D`}
+  description={model.summary}
+  docsLink="/home/"
+>
+  <article class="py-12 px-4">
+    <div class="max-w-5xl mx-auto mb-10">
+      <p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Printable Model</p>
+      <h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">{model.model_name}</h1>
+      <p class="text-xs uppercase tracking-wide text-base-content/50 mt-4">Summary</p>
+      <p class="text-base-content/70 mt-1">{model.summary}</p>
+      <dl class="flex flex-wrap gap-x-8 gap-y-3 mt-5 text-sm border-y border-base-content/10 py-4">
+        {model.createdAt && (
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-base-content/50">Created</dt>
+            <dd class="font-mono">{formatModelDate(model.createdAt)}</dd>
+          </div>
+        )}
+        {model.updatedAt && (
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-base-content/50">Updated</dt>
+            <dd class="font-mono">{formatModelDate(model.updatedAt)}</dd>
+          </div>
+        )}
+        {model.license && (
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-base-content/50">License</dt>
+            <dd>{model.license}</dd>
+          </div>
+        )}
+        {sources.length > 0 && (
+          <div>
+            <dt class="text-xs uppercase tracking-wide text-base-content/50">Source</dt>
+            <dd class="flex flex-wrap gap-3">
+              {sources.map((source) => (
+                <a href={source.url} target="_blank" rel="noopener" class="link link-primary">{source.label}</a>
+              ))}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-4 max-w-5xl mx-auto" style="font-family: 'Belanosima', sans-serif;">Description</h2>
+    <div class="models-readme mx-auto max-w-5xl bg-base-200 rounded-2xl border border-base-content/5 p-6 md:p-10" set:html={model.description}></div>
+  </article>
+
+  <dialog id="models-lightbox" class="models-lightbox bg-base-200 text-base-content rounded-2xl p-4 w-11/12 max-w-5xl" aria-label="Image preview">
+    <div class="flex justify-end">
+      <button type="button" id="models-lightbox-close" class="btn btn-sm btn-outline">Close</button>
+    </div>
+    <img id="models-lightbox-image" alt="" />
+  </dialog>
+</LandingLayout>
+
+<style is:global>
+  .models-readme > :first-child { margin-top: 0; }
+  .models-readme h1,
+  .models-readme h2,
+  .models-readme h3,
+  .models-readme h4 {
+    font-family: 'Belanosima', sans-serif;
+    line-height: 1.3;
+    margin: 1.8em 0 0.7em;
+  }
+  .models-readme h2 { font-size: 1.6rem; }
+  .models-readme h3 { font-size: 1.3rem; }
+  .models-readme p,
+  .models-readme ul,
+  .models-readme ol { margin: 0.8em 0; line-height: 1.7; }
+  .models-readme ul { list-style: disc; padding-left: 1.5em; }
+  .models-readme ol { list-style: decimal; padding-left: 1.5em; }
+  .models-readme li { margin: 0.3em 0; }
+  .models-readme a { color: var(--color-primary, #4b9fff); text-decoration: underline; }
+  .models-readme img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+  .models-readme blockquote {
+    border-left: 3px solid color-mix(in oklab, currentColor 30%, transparent);
+    padding-left: 1em;
+    margin: 1em 0;
+    opacity: 0.85;
+  }
+  .models-readme pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--color-base-300, #444) 60%, transparent);
+    line-height: 1.5;
+  }
+  .models-readme code { font-size: 0.9em; }
+  .models-readme table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: 0.9em;
+  }
+  .models-readme th,
+  .models-readme td {
+    border: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+    padding: 0.5em 0.7em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .models-readme .models-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.25em 0;
+  }
+  @media (min-width: 768px) {
+    .models-readme .models-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .models-readme .models-gallery figure { margin: 0; }
+  .models-readme .models-gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+  .models-lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }
+  .models-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin-top: 0.5rem; }
+</style>
+
+<script>
+  const lightbox = document.getElementById('models-lightbox') as HTMLDialogElement | null;
+  const lightboxImage = document.getElementById('models-lightbox-image') as HTMLImageElement | null;
+  const closeButton = document.getElementById('models-lightbox-close');
+  if (lightbox && lightboxImage && closeButton) {
+    document.querySelectorAll<HTMLImageElement>('.models-readme img').forEach((image) => {
+      image.tabIndex = 0;
+      const open = () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.showModal();
+      };
+      image.addEventListener('click', open);
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+    closeButton.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+    lightbox.addEventListener('cancel', () => lightboxImage.removeAttribute('src'));
+    lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
+  }
+</script>

@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:16:56.949Z",
+  "url": "https://www.printables.com/model/1203791-ballasted-train-tracks-dragon-railway",
+  "print": {
+    "id": "1203791",
+    "name": "Ballasted Train Tracks - Dragon Railway",
+    "slug": "ballasted-train-tracks-dragon-railway",
+    "summary": "3D printed ballasted tracks for 3D printed model railway",
+    "description": "<h3>Ballasted Train Tracks - Dragon Railway</h3><ul><li><p>S - Scale (1/64)</p></li><li><p>22.5mm size (Standard gauge)</p></li></ul><p>The ballasted train tracks are a part of the <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway</strong></a></p><div data-youtube-video=\"\"><iframe class=\"editor-youtube\" width=\"640\" height=\"480\" allowfullscreen=\"true\" autoplay=\"false\" disablekbcontrols=\"false\" enableiframeapi=\"false\" endtime=\"0\" ivloadpolicy=\"0\" loop=\"false\" modestbranding=\"false\" origin=\"\" playlist=\"\" rel=\"1\" src=\"https://www.youtube-nocookie.com/embed/_VaP2Fk8B50\" start=\"0\"></iframe></div><p>Recommended Radius : Minimum <strong>400mm</strong></p><h4><strong>Whats included:</strong></h4><p><strong>Straight tracks</strong></p><ul><li><p>50mm</p></li><li><p>100mm</p></li><li><p>150mm</p></li><li><p>200mm</p></li><li><p>250mm</p></li><li><p>300mm</p></li></ul><p><strong>Curved tracks</strong></p><ul><li><p>Radius 300mm - 7.5°,15°,22.5°,30°,45°</p></li><li><p>Radius 350mm - 7.5°,15°,22.5°,30°</p></li><li><p>Radius 400mm - 7.5°,15°,22.5°,30°</p></li><li><p>Radius 500mm - 5°,7.5°,10°,15°,22.5°,30°</p></li><li><p>Radius 600mm - 5°,7.5°,10°,15°,22.5°</p></li><li><p>Radius 700mm - 5°,7.5°,10°,15°,22.5°</p></li><li><p>Radius 800mm - 5°,7.5°,10°,15°</p></li><li><p>Radius 1000mm - 5°,7.5°,10°,15°</p></li></ul><p><strong>Crossings</strong></p><ul><li><p>Crossing L100mm 30°</p></li><li><p>Crossing L100mm 90°</p></li></ul><p><strong>Turnouts</strong></p><ul><li><p>Single - R400 30°</p></li><li><p>Single - R500 30°</p></li><li><p>Single - R600 22.5°</p></li><li><p>Split - R400 22.5°</p></li><li><p>Split - R500 22.5°</p></li><li><p>Split - R600 17.5°</p></li></ul><p>Assembly manual:</p><ul><li><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://docs.google.com/presentation/d/1HCa2KOX2yyTP7SEmd7yx5nFiLvS1uLYHvnnm2TKEdmc/edit?usp=sharing\"><strong>Google docs</strong></a></p></li></ul><p><strong>Check out the &nbsp;</strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://www.printables.com/social/303687-rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" class=\"editor-link\" href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><p>Ballast effect derived from TeachingTechs technique:</p><h5><strong>Print Settings:</strong></h5><p>Orca Files (or)</p><p><br>Load files as single object with multiple parts</p><p>Global (Track) Settings:</p><ul><li><p>Layer Height - 0.2mm</p></li><li><p>Walls - 2</p></li><li><p>Top Layers - 4</p></li><li><p>Bottom Layers - 2</p></li><li><p>Infill - 8% Gyroid</p></li></ul><p>Modifier (Ballast) Settings:</p><ul><li><p>Fuzzy skin - Contour</p></li><li><p>Fuzzy skin noise type - Billow</p></li><li><p>Fuzzy skin point distance - 0.5mm</p></li><li><p>Fuzzy skin thickness -0.5mm</p></li><li><p>Top Surface - Only one wall</p></li><li><p>Top surface line width - 0.6mm</p></li><li><p>Top surface flow ratio - 2</p></li><li><p>Top surface pattern - Hilbert curve<br>&nbsp;</p></li></ul><p></p>",
+    "firstPublish": "2025-02-23T17:13:30.441798+00:00",
+    "datePublished": "2025-12-29T14:37:48.511568+00:00",
+    "modified": "2025-12-29T14:37:48.528209+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/c9c87d53-10c5-4ddd-b886-33f8e9f6aace/images/11550284_93c3aa49-a1ac-4d8d-a10f-033185fb3ea0_6b8f7438-251c-4bf7-80a5-0a13b762ee76/ballasted-tracks.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/c9c87d53-10c5-4ddd-b886-33f8e9f6aace/images/11550284_93c3aa49-a1ac-4d8d-a10f-033185fb3ea0_6b8f7438-251c-4bf7-80a5-0a13b762ee76/ballasted-tracks.jpg"
+      },
+      {
+        "filePath": "media/prints/1203791/images/9045549_603b642b-a93f-48bb-b5e7-d86f3109c9f8_20a786a7-de4f-46e8-af8f-8a84a1c4abd4/ballast-photo-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1203791/images/9046126_9c81d0a6-c475-4fae-b15e-2579b45ceaf5_054dda87-3c46-4074-b63a-0373e5e5ae65/ballast-photo-2.jpg"
+      }
+    ],
+    "likesCount": 53,
+    "downloadCount": 552,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

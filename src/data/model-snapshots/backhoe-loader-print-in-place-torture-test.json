@@ -1,0 +1,42 @@
+{
+  "fetchedAt": "2026-11-28T21:17:11.881Z",
+  "url": "https://www.printables.com/model/646340-backhoe-loader-print-in-place-torture-test",
+  "print": {
+    "id": "646340",
+    "name": "Backhoe Loader - Print In Place - Torture Test",
+    "slug": "backhoe-loader-print-in-place-torture-test",
+    "summary": "Backhoe Loader test model",
+    "description": "<h3><strong>Articulated Backhoe Loader</strong></h3><h3><strong>Extreme Torture test</strong></h3><h5><strong>What this tests:</strong></h5><ul><li>Tolerances</li><li>Thin Walls</li><li>Overhangs</li><li>Bridging</li><li>Bed Adhesion</li></ul><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><h5><strong>Print settings:</strong>&nbsp;</h5><p>Cura 3MF file</p>",
+    "firstPublish": "2023-11-17T10:04:04.947056+00:00",
+    "datePublished": "2025-03-24T09:58:46.660400+00:00",
+    "modified": "2025-03-24T09:58:46.681887+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/646340/images/5126806_92385958-3d12-4e6f-a592-c79f77437bdb_22767bfe-b766-46ca-9191-fe4ef382642c/pxlr_cover_printables.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/646340/images/5126806_92385958-3d12-4e6f-a592-c79f77437bdb_22767bfe-b766-46ca-9191-fe4ef382642c/pxlr_cover_printables.jpg"
+      },
+      {
+        "filePath": "media/prints/646340/images/5126828_9979834f-0dcd-4322-b7de-e37617fe60ac_2dd4c0ce-210a-4c3d-8ce6-19418574f7f4/crop_1.jpg"
+      },
+      {
+        "filePath": "media/prints/646340/images/5126825_7b498dcb-dfa5-4cd5-b4d6-07557fd10d45_5a29c034-710d-42ae-8dff-79e0165ac7bf/pxl_20231114_053139180.jpg"
+      },
+      {
+        "filePath": "media/prints/646340/images/5126823_0fd88aa7-e915-4d5e-ae43-145a13073698_eb23a2e6-9242-4b36-8a1b-fbd1b7d731b1/pxl_20231114_052635170.jpg"
+      },
+      {
+        "filePath": "media/prints/646340/images/5126830_564114b5-f954-466e-bb96-db9f930c9382_7ed102e4-06f2-4af4-ab84-dfec4d4de348/pxl_20231114_052919766.jpg"
+      }
+    ],
+    "likesCount": 184,
+    "downloadCount": 1282,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

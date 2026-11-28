@@ -2,8 +2,10 @@
 import ProjectCard from '../components/ProjectCard.astro';
 import LandingLayout from '../layouts/LandingLayout.astro';
 import { loadHardwareProjects } from '../lib/hardware.ts';
+import { loadModels } from '../lib/models.ts';
 
 const projects = await loadHardwareProjects();
+const models = await loadModels();
 ---
 
 <LandingLayout title="RamBros 3D - 3D Printable Scale Models" description="Dragon R1 RC car, X470 hydraulic excavator, model railway, and open source 3D printable scale models by RamBros." docsLink="/home/">
@@ -95,6 +97,25 @@ const projects = await loadHardwareProjects();
 					project_name={project.project_name}
 					summary={project.summary}
 					thumbnail={project.thumbnail}
+				/>
+			))}
+		</div>
+	</div>
+</section>
+
+<section class="py-16 px-4">
+	<div class="max-w-5xl mx-auto">
+		<div class="text-center mb-10">
+			<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Printable Models</p>
+			<h2 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">Popular Models</h2>
+		</div>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+			{models.slice(0, 4).map((model) => (
+				<ProjectCard
+					href={`/models/${model.model_id}`}
+					project_name={model.model_name}
+					summary={model.summary}
+					thumbnail={model.thumbnail}
 				/>
 			))}
 		</div>

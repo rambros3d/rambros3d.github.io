@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:06.709Z",
+  "url": "https://www.printables.com/model/375826-gp7-locomotive-dragon-railway",
+  "print": {
+    "id": "375826",
+    "name": "GP7 Locomotive - Dragon Railway",
+    "slug": "gp7-locomotive-dragon-railway",
+    "summary": "Scale model of EMD GP7 locomotive",
+    "description": "<h3>Full Guide: &nbsp;<a href=\" https://www.instructables.com/Creating-a-3D-Printed-Model-Railway-Open-Source-Pr/\">Instructables</a></h3><figure class=\"media\"><oembed url=\"https://youtu.be/hRSAcF22aRQ\"></oembed></figure><blockquote><p>The EMD GP7 is a type of diesel-electric locomotive that was manufactured by the Electro-Motive Division (EMD) of General Motors between 1949 and 1954.</p></blockquote><p>The <strong>GP7 locomotive</strong> scale model is a 3D printable and motorized working replica of the iconic GP7 diesel-electric locomotive.</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/375826/rich_content/92fe1a1b-8b63-4170-9185-fad797377b98/gp7-first-run.gif#%7B%22uuid%22%3A%22ca648a7f-b81d-4720-8678-620487bf6f27%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><p>This model captures the intricate details and design of the original locomotive, bringing the beauty and power of the classic locomotive in a smaller scale. The model is easy to assemble and features the same motorized bogie as the F7 locomotive.</p><h3>Dragon GP7 - Dragon Railway</h3><p>1/64 Scale</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/375826/rich_content/1e9f5235-c740-4498-97e1-7eb9c883c14d/ble-gp7-pairing.gif#%7B%22uuid%22%3A%225c919b3d-60a6-4c71-b05e-d6596d8349fa%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><h5><strong>Assembly Manual:</strong>&nbsp;</h5><p><a href=\"https://docs.google.com/presentation/d/10gpAxvzbVgcxRMDhrzigqd9DzizsOUEcOxRqNQ-RSH4\"><strong>Google Docs</strong></a></p><p><strong>Buy </strong><a href=\"https://www.elecrow.com/store/RamBros3D\"><strong>Electronic Kits</strong></a></p><h5><strong>You may also need:</strong></h5><ul><li><a href=\"https://www.printables.com/model/1092595-emd-blomberg-b-bogie-dragon-railway\"><strong>Bloomberg B Bogie</strong></a></li><li><a href=\"https://www.printables.com/model/1093272-autocoupler-v2-dragon-railway\"><strong>Auto Coupler V2</strong></a></li><li><a href=\"https://www.printables.com/model/346663\"><strong>Train Tracks</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2023-01-28T09:43:19.028390+00:00",
+    "datePublished": "2025-06-07T09:04:05.811921+00:00",
+    "modified": "2025-06-07T09:04:05.829529+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/375826/images/3206256_3e96fd47-41e7-4a84-96be-916c065d4b8e/gp7-pxr-poster.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/375826/images/3206256_3e96fd47-41e7-4a84-96be-916c065d4b8e/gp7-pxr-poster.jpg"
+      },
+      {
+        "filePath": "media/prints/375826/images/3206187_dfbf84ff-1bc9-4d71-90f5-2d52a1bc7a33/gp7_103418020.jpg"
+      },
+      {
+        "filePath": "media/prints/375826/images/3206156_7a6b2193-29ab-4762-8d02-2af3f4a164fa/pxl_20221225_102039993.jpg"
+      },
+      {
+        "filePath": "media/prints/375826/images/3206153_82116b5b-5329-4a55-ab13-b6f16a04626e/fritzing_loco_control.jpg"
+      }
+    ],
+    "likesCount": 249,
+    "downloadCount": 1936,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

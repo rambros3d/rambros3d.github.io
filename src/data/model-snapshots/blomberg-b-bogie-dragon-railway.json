@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:05.604Z",
+  "url": "https://www.printables.com/model/1092595-blomberg-b-bogie-dragon-railway",
+  "print": {
+    "id": "1092595",
+    "name": "Blomberg B Bogie - Dragon Railway",
+    "slug": "blomberg-b-bogie-dragon-railway",
+    "summary": "Scale model of EMD Blomberg B Bogie",
+    "description": "<blockquote><p>The <strong>Blomberg B</strong> is a 2-axle bogie that was introduced by EMD in 1939</p></blockquote><p>This scale model is a highly detailed and accurate replica of the popular <strong>Blomberg B bogie. </strong>This 3D printable model has been designed to be motorized, and functional</p><h3><strong>Blomberg B Bogie - Dragon Railway</strong></h3><p>1/64 Scale</p><h5><strong>Assembly Manual:</strong>&nbsp;</h5><p><a href=\"https://docs.google.com/presentation/d/1bJd4-5BnB-eT-4ZC9J2M-lwM9VSihFmlsajR9Wi9V6E/edit?usp=sharing\"><strong>Google Docs</strong></a></p><p><strong>Buy </strong><a href=\"https://www.elecrow.com/store/RamBros3D\"><strong>Electronic Kits</strong></a></p><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our </strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2024-12-02T06:42:14.895570+00:00",
+    "datePublished": "2025-06-07T09:05:15.593499+00:00",
+    "modified": "2025-06-07T09:05:15.607845+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/1092595/images/8267090_d82eb86e-2c64-452a-807c-29aadcbcf6bd_ca1f860d-ec78-47fc-a85b-5e0a374f5a8b/prespective-1.png"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/1092595/images/8267090_d82eb86e-2c64-452a-807c-29aadcbcf6bd_ca1f860d-ec78-47fc-a85b-5e0a374f5a8b/prespective-1.png"
+      },
+      {
+        "filePath": "media/prints/1092595/images/8267120_f872adab-cc0a-41bf-b780-3b4353563351_fa519fc6-8699-47e0-9768-7b742eaa3fc0/bottom-drive.png"
+      },
+      {
+        "filePath": "media/prints/1092595/images/8267124_340eaae6-a7e4-4847-8bf4-7de90b077e95_057ebae5-4c71-4976-b713-84bdf16b05d3/bottom-idler.png"
+      },
+      {
+        "filePath": "media/prints/1092595/images/8267061_30bbf2c5-f5ca-4618-b9d4-3e7c652efda2_597a8c8f-f7e3-4709-a4cb-595ec68c7162/locomotive-bogie.png"
+      }
+    ],
+    "likesCount": 73,
+    "downloadCount": 1480,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

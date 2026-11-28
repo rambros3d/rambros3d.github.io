@@ -1,0 +1,54 @@
+{
+  "fetchedAt": "2026-11-28T21:17:07.045Z",
+  "url": "https://www.printables.com/model/357451-hopper-cars-dragon-railway",
+  "print": {
+    "id": "357451",
+    "name": "Hopper Cars - Dragon Railway",
+    "slug": "hopper-cars-dragon-railway",
+    "summary": "Scale model of a Box car, Open top and Covered top model wagon.",
+    "description": "<h4>Hopper Car - Dragon Railway</h4><p>1/64 Scale</p><figure class=\"image image-style-align-right image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/357451/rich_content/c99e6009-aed1-48d5-9358-1ab5367da0c1/gondola-car-fusion.png#%7B%22uuid%22%3A%225e510eb4-824a-43bd-8a42-eccbee6523c6%22%2C%22w%22%3A3717%2C%22h%22%3A2082%7D\"></figure><h5>Assembly Manual:</h5><p><a href=\"https://docs.google.com/presentation/d/1iU-ttXTgNcPpUE42wt78x6EWrf-P82RBcV8F3IRCtmg/\"><strong>Google docs</strong></a></p><h5><strong>You will also need:</strong></h5><ul><li><a href=\"https://www.printables.com/model/1184508-bogie-freight-v1-dragon-railway\"><strong>Freight Bogie V1</strong></a></li><li><a href=\"https://www.printables.com/model/346775\"><strong>Auto Coupler V1</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p><figure class=\"media\"><oembed url=\"https://youtu.be/SFDSUE1-vPA\"></oembed></figure><p>&nbsp;</p>",
+    "firstPublish": "2023-01-03T05:44:28.543804+00:00",
+    "datePublished": "2025-06-07T09:03:51.111128+00:00",
+    "modified": "2025-06-07T09:03:51.123821+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/357451/images/3028764_e553fc81-3601-404d-b201-4bb759a910cb/hopper-car.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/357451/images/3028764_e553fc81-3601-404d-b201-4bb759a910cb/hopper-car.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028830_43a4f3c4-a904-4056-9243-788f6bd9898d/pxl_20221225_102809454.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028828_c4a8b967-da08-4f47-a36f-f301a31e4d05/pxl_20221225_102744891.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028829_24856183-ad1e-4c4e-9de2-42b8dd43165e/pxl_20221225_102749092.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028832_657e802d-e142-42f9-a147-f02612b49492/pxl_20230102_111445503.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028831_8c60e5b7-629c-43a3-bafb-f519f45994ff/pxl_20230102_111455420.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028834_fdf834ea-453c-4203-8f9a-964da5597e7e/pxl_20221225_102920123.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028833_04ddc7f9-353b-4394-b8c3-39188722e897/pxl_20221225_102857111.jpg"
+      },
+      {
+        "filePath": "media/prints/357451/images/3028835_be16dc06-dcfc-4551-95f5-782dedd442bd/pxl_20221225_102911350.jpg"
+      }
+    ],
+    "likesCount": 144,
+    "downloadCount": 1032,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

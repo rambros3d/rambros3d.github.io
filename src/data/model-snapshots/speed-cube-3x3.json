@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-11-28T21:17:09.290Z",
+  "url": "https://www.printables.com/model/831850-speed-cube-3x3",
+  "print": {
+    "id": "831850",
+    "name": "Speed Cube 3X3",
+    "slug": "speed-cube-3x3",
+    "summary": "Working 3X3 speed cube optimized of 3d printing",
+    "description": "<p><strong>This speed cube is optimized for 3d printing with no supports and no glue required to assemble.</strong></p><figure class=\"media\"><oembed url=\"https://youtu.be/mZeJWMqNRJ4\"></oembed></figure><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/831850/rich_content/33f28a7d-5358-44b0-aad3-0ef213207907/3x3-cube-cross-section.jpg#%7B%22uuid%22%3A%224c493d4f-00a5-438f-bb2d-6d23ba6238d4%22%2C%22w%22%3A720%2C%22h%22%3A540%7D\"></figure><h5><strong>Hardware required:</strong></h5><ul><li>M2 10mm Screws 6pcs</li><li>6 pen Springs (OD-3mm, Thickness-.5mm, Length-6mm) (OR) Lighter Piezo Springs</li></ul><p>We were curious to learn how to solve a 3X3 cube, We searched online to print one, but they didn't meet our expectation. Then we decided to design one that did!</p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Orca 3MF file</p><p>Cura 3MF file</p>",
+    "firstPublish": "2024-04-04T11:18:19.843741+00:00",
+    "datePublished": "2025-05-14T07:42:45.861920+00:00",
+    "modified": "2025-05-14T07:42:45.878619+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution  — Noncommercial  —  Share Alike"
+    },
+    "image": {
+      "filePath": "media/prints/831850/images/6412440_bfbe75e8-7a2c-40bd-b20c-5c992824e21e_129b1b3b-8510-4bdf-9911-3733e112e68f/3x3-cube-pixlr.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/831850/images/6412440_bfbe75e8-7a2c-40bd-b20c-5c992824e21e_129b1b3b-8510-4bdf-9911-3733e112e68f/3x3-cube-pixlr.jpg"
+      },
+      {
+        "filePath": "media/prints/831850/images/6414718_e9f9d979-d94f-4185-999b-becf669f7589_5bb42b09-f075-4f79-84fc-ec05f4f1d184/pxl_20240404_104720504.jpg"
+      },
+      {
+        "filePath": "media/prints/831850/images/6414717_6320a792-de81-4810-8d36-e91ac39bb834_b21d996b-6736-4585-83a6-85a35c91ea3d/pxl_20240404_104854620.jpg"
+      },
+      {
+        "filePath": "media/prints/831850/images/6414716_d14f21eb-6e3a-4549-9590-eca718edcf43_89db9d09-7e69-4d12-a0ec-a56032ce9d17/pxl_20240404_104839601.jpg"
+      },
+      {
+        "filePath": "media/prints/831850/images/8118681_c3177d26-f797-40b1-a61e-dd9f80e742ef_ba481ef3-f549-41a2-803c-ce0ed704789e/3x3-cube-cross-section.jpg"
+      },
+      {
+        "filePath": "media/prints/831850/images/6411982_fe6d02cc-8753-40a5-bad0-66827f8da77e_991fb7d4-1533-4212-bc7e-b65ffa282eb6/333.png"
+      }
+    ],
+    "likesCount": 329,
+    "downloadCount": 654,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

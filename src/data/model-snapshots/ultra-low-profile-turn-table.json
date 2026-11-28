@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-11-28T21:17:10.781Z",
+  "url": "https://www.printables.com/model/1052948-ultra-low-profile-turn-table",
+  "print": {
+    "id": "1052948",
+    "name": "Ultra Low Profile Turn Table",
+    "slug": "ultra-low-profile-turn-table",
+    "summary": "Ultra Thin Turn Table with height of only 20mm",
+    "description": "<p>Low Profile Turn Table with height of only <strong>20mm</strong></p><p>There are two power options, N20 motor and servo motor</p><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/1052948/rich_content/47cf4adc-1054-43a3-aa52-0e3ee3a55081/ultra-low-profile-turntable.gif#%7B%22uuid%22%3A%22bbef154e-90da-4b4c-8796-8e58b5449490%22%2C%22w%22%3A800%2C%22h%22%3A600%7D\"></figure><h3>Hardware:</h3><h5>N20 Version:</h5><ul><li>N20 motor 100rpm</li><li>M2 12mm screw (X2)</li><li>608 baring (X7)</li></ul><h5>Servo Version:</h5><ul><li>Servo motor</li><li>M2 6mm screw (X2)</li><li>608 baring (X7)</li></ul><p>You can use only 4 bearings if you need light loads.</p><p>If you are opting for the servo option, you need to modify it for 360deg rotation. We used a servo with a damaged circuit.</p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p>",
+    "firstPublish": "2024-11-05T14:40:27.750723+00:00",
+    "datePublished": "2025-03-24T09:59:55.543895+00:00",
+    "modified": "2025-03-24T09:59:55.560510+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/1052948/images/8047671_2008768e-4222-4d0c-bdc9-e08ff7deb47a_84fa0dfe-ea63-4e7e-a7d1-366582217027/still-2024-11-05-201407_111-1.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/1052948/images/8047671_2008768e-4222-4d0c-bdc9-e08ff7deb47a_84fa0dfe-ea63-4e7e-a7d1-366582217027/still-2024-11-05-201407_111-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1052948/images/8047186_cc65a786-b072-476b-a057-6e3b168a515b_7d9bcc41-6e2f-4c33-bc46-259a1d06de1b/ultra-low-profile-turntable.gif"
+      },
+      {
+        "filePath": "media/prints/1052948/images/8047589_52ab8ab3-d051-4c07-aac4-9c60fe31dc02_5dcd75cc-548a-439c-b193-964384d67ff1/pxl_20241105_135252618-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1052948/images/8047435_7a27d3d4-91d3-40d8-99ab-a3c450bbae6d_1101d032-89b8-487b-9b6c-e1aa0b69a4a8/pxl_20241105_135207331-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1052948/images/8047588_2b9d7772-3221-4087-a611-b64a797c6ae8_0b6b91cd-9e68-4819-992d-1d3529c194d1/pxl_20241105_135457831-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1052948/images/8047590_1cb3d117-d13f-48eb-a4bc-b8b3b06f37e5_72ce0d57-dc42-42c4-953b-f0c44ab8ea2b/pxl_20241105_135744622-1.jpg"
+      }
+    ],
+    "likesCount": 21,
+    "downloadCount": 91,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "fetchedAt": "2026-11-28T21:16:57.353Z",
+  "url": "https://www.printables.com/model/1434329-drextruder-custom-creality-k1-extruder",
+  "print": {
+    "id": "1434329",
+    "name": "Drextruder  (Custom creality K1 extruder)",
+    "slug": "drextruder-custom-creality-k1-extruder",
+    "summary": "Reliable extruder for creality's K series printers",
+    "description": "<h3><strong>Dextruder</strong></h3><p>Reliable extruder for creality's K1 series printers.</p><p>Built using HGX gear set and stock reduction gear</p><p>I used <a href=\"https://www.printables.com/@Henlor\">Henlor's</a> amazing K1 CAD model for my reference</p><h5><strong>Capabilities:</strong></h5><p>Consistent 40mm3/s&nbsp;flow of PLA at 200c (with brass CHT nozzle)<br>Works well with TPU 83A and other filaments</p><h5><br><strong>Assembly Manual:</strong>&nbsp;</h5><p><a href=\"https://docs.google.com/presentation/d/1uL3GLzu5rGrxcUrhUuOPCh3rWiokq4YcYC4QzFAEkoo/edit?usp=sharing\"><strong>Google Docs</strong></a></p><h5><strong>Print Settings:</strong></h5><p>Material &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: PETG<br>Wall thickness : 2mm<br>Infill &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; : 10%<br>Support &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;: 30deg Buildplate only</p><h5><strong>Klipper Settings:</strong>&nbsp;</h5><p>rotation_distance: 53.3<br>gear_ratio: 37:4.8</p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p>",
+    "firstPublish": "2025-10-05T10:43:49.078013+00:00",
+    "datePublished": "2025-10-05T13:02:03.793184+00:00",
+    "modified": "2025-10-05T13:02:03.817496+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/965fd411-b496-4d0c-8c93-5557d87ee971/images/10822230_68fc573e-74ab-4c6c-b072-e5bacceb3b79_c1dba6fa-2302-4d7d-94b0-8d1163bf839a/img_20251005_153400557.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/965fd411-b496-4d0c-8c93-5557d87ee971/images/10822230_68fc573e-74ab-4c6c-b072-e5bacceb3b79_c1dba6fa-2302-4d7d-94b0-8d1163bf839a/img_20251005_153400557.jpg"
+      },
+      {
+        "filePath": "media/prints/00d5074c-45c5-41bc-974d-315d082d2ff2/images/10822226_32078813-46d3-4095-8b47-c7ebddc2ee52_865bb8af-3bfa-47b9-856a-2b593f0500dc/img_20251005_153749209.jpg"
+      },
+      {
+        "filePath": "media/prints/c4121257-58fe-43e7-bd89-ab55c56fb725/images/10822225_f74cbf55-aed9-499e-8b25-8a94e8fa43c7_2bd08900-9709-47f1-ad0f-7a22fffa4498/img_20251005_153904745.jpg"
+      },
+      {
+        "filePath": "media/prints/a632b7ff-2e48-479f-9f9f-8a14b3e068c6/images/10822211_8a3ee2b0-fac4-47ed-a7b2-9a39a295a548_69ecc5d7-537c-4224-9c4a-d459dc52acff/img_20251005_153940332.jpg"
+      },
+      {
+        "filePath": "media/prints/8278cd6e-5074-431a-bb4a-577a5ad9c623/images/10822212_fe2bf089-11fb-4400-979b-c6059b19a8d4_e4f7b8ea-4b42-4c20-9ba4-874a956989bd/img_20251005_153931135.jpg"
+      },
+      {
+        "filePath": "media/prints/4df8c4fc-e614-42d2-a214-c88afaaafe70/images/10822235_df943105-86c1-48d9-98c1-9d632c0b95c9_9505eb06-018e-4a14-910d-64808daf387c/img_20251005_153339786.jpg"
+      },
+      {
+        "filePath": "media/prints/511735e6-e570-4a72-bd9e-cbaaaabb9c7c/images/10822233_ca2e9924-4771-42c4-8684-9278ebac69c9_ab690c2e-1d59-4e9d-a2b7-ca9d6b3923ff/img_20251005_153351262.jpg"
+      },
+      {
+        "filePath": "media/prints/c43e94f1-60a9-4d92-92a3-e245af62bd90/images/10822209_a2e5d871-c47a-4d15-b115-50912be8fb09_104b3a18-f8fd-4bbe-b618-9b3aec54810e/img_20251005_154157810.jpg"
+      }
+    ],
+    "likesCount": 14,
+    "downloadCount": 36,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

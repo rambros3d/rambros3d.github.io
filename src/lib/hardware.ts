@@ -64,8 +64,8 @@ interface MdastNode {
 }
 
 /** URL bases used to rewrite relative links in the content that supplied them. */
-interface RewriteContext {
-  kind: 'github' | 'oshwlab';
+export interface RewriteContext {
+  kind: 'github' | 'oshwlab' | 'source';
   blobBase: string;
   rawBase: string;
   directory: string;
@@ -391,7 +391,7 @@ function rewriteRelativeUrl(value: string, context: RewriteContext, kind: 'blob'
     return value;
   }
 
-  if (context.kind === 'oshwlab') {
+  if (context.kind !== 'github') {
     try {
       return new URL(trimmed, context.pageUrl).toString();
     } catch {
@@ -436,7 +436,7 @@ export function isImageOnlyParagraph(node: HastNode): boolean {
 }
 
 /** Group runs of three or more image-only paragraphs into a gallery. */
-export const rehypeGallery: Plugin<[], HastNode> = () => (tree) => {
+export const rehypeGallery = (className = 'hardware-gallery'): Plugin<[], HastNode> => () => (tree) => {
   const transform = (parent: HastNode): void => {
     const children = parent.children ?? [];
     const grouped: HastNode[] = [];
@@ -463,7 +463,7 @@ export const rehypeGallery: Plugin<[], HastNode> = () => (tree) => {
         grouped.push({
           type: 'element',
           tagName: 'div',
-          properties: { className: ['hardware-gallery'] },
+          properties: { className: [className] },
           children: images.map((paragraph) => {
             const image = (paragraph.children ?? []).find(
               (child) => child.type === 'element' && child.tagName === 'img',
@@ -472,7 +472,7 @@ export const rehypeGallery: Plugin<[], HastNode> = () => (tree) => {
             return {
               type: 'element',
               tagName: 'figure',
-              properties: { className: ['hardware-gallery-item'] },
+              properties: { className: [`${className}-item`] },
               children: [image],
             };
           }),
@@ -518,8 +518,13 @@ function oshwlabRewriteContext(url: string): RewriteContext {
   return { kind: 'oshwlab', blobBase: url, rawBase: url, directory: '', pageUrl: url };
 }
 
+/** Rewrite relative URLs against a generic source page, such as a model URL. */
+export function sourceRewriteContext(url: string): RewriteContext {
+  return { kind: 'source', blobBase: url, rawBase: url, directory: '', pageUrl: url };
+}
+
 /** Convert markdown documentation to HTML with GFM, KaTeX and Mermaid containers. */
-export function renderMarkdown(markdown: string, context: RewriteContext): string {
+export function renderMarkdown(markdown: string, context: RewriteContext, galleryClass = 'hardware-gallery'): string {
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -529,7 +534,7 @@ export function renderMarkdown(markdown: string, context: RewriteContext): strin
     .use(rehypeRaw)
     .use(rehypeSanitize, contentSchema)
     .use(rehypeRewriteUrls(context))
-    .use(rehypeGallery)
+    .use(rehypeGallery(galleryClass))
     .use(rehypeKatex)
     .use(rehypeStringify);
 
@@ -537,12 +542,12 @@ export function renderMarkdown(markdown: string, context: RewriteContext): strin
 }
 
 /** Sanitize HTML documentation and rewrite its relative URLs. */
-export function renderHtml(html: string, context: RewriteContext): string {
+export function renderHtml(html: string, context: RewriteContext, galleryClass = 'hardware-gallery'): string {
   const processor = unified()
     .use(rehypeParse, { fragment: true })
     .use(rehypeSanitize, contentSchema)
     .use(rehypeRewriteUrls(context))
-    .use(rehypeGallery)
+    .use(rehypeGallery(galleryClass))
     .use(rehypeStringify);
 
   return String(processor.processSync(html));

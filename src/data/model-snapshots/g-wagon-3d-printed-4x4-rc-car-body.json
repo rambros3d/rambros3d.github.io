@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:13.526Z",
+  "url": "https://www.printables.com/model/308760-g-wagon-3d-printed-4x4-rc-car-body",
+  "print": {
+    "id": "308760",
+    "name": "G-Wagon - 3D printed 4x4 RC car (Body)",
+    "slug": "g-wagon-3d-printed-4x4-rc-car-body",
+    "summary": "3D printed G wagon, Accurate 1/12 scale RC scale model with Realistic Lights & Sounds",
+    "description": "<h3><strong>G wagon - True scale model</strong></h3><p>After months of designing and testing, The design is finally ready.</p><h4><strong>A Performance RC model with offroad capabilities.&nbsp;</strong></h4><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>The Chassis for this model can be downloaded here:</strong> <a href=\"https://www.printables.com/model/295474-g-wagon-3d-printed-4x4-rc-car-chassis/\">https://www.printables.com/model/295474-g-wagon-3d-printed-4x4-rc-car-chassis/</a></p><figure class=\"media\"><oembed url=\"https://www.youtube.com/watch?v=W5CV9I5o9b8\"></oembed></figure><h4><strong>Features:</strong></h4><ul><li>Accurate 1/12 Scale</li><li>Fully 3D printed (including shock absorbers)</li><li>AWD power transmission</li><li>Open Differentials</li><li>Independent front suspension (IFS)</li><li>30kmph Top speed</li><li>100% slope climbing</li><li>Realistic Sounds and Lights</li></ul><h3>Body Assembly:</h3><figure class=\"media\"><oembed url=\"https://youtu.be/E4CGuJMLb_Y\"></oembed></figure><p><strong>Realistic Lights and Sounds</strong> were made possible by <a href=\"https://www.youtube.com/user/TheDIYGuy999/featured\"><strong>TheDIYGuy999</strong></a><strong> - </strong>Recommended for experienced users, This adds a new level of realism to your model</p><p>Available here: <a href=\"https://github.com/TheDIYGuy999/Rc_Engine_Sound_ESP32\">https://github.com/TheDIYGuy999/Rc_Engine_Sound_ESP32</a></p><p>Looking forward to your feedback and suggestions ;)</p><h4><strong>Notes:</strong></h4><ul><li>The Files are named with the recommended colours, feel free to change the colours as per you preferences</li><li><strong>Cura</strong> <strong>5.0</strong> above is the recommended slicer for this model. Rafts and Supports are generally better in Cura.</li><li>The <strong>3mf</strong> files were generated with Cura Slicer.</li><li>The provided files have support blockers which may open as normal models in other slicers. You may have to manually assign them as support blockers.</li></ul><p>Car Body design derived from <strong>Shaylesh Roy's </strong>model, available at <a href=\"https://grabcad.com/library/mercedes-benz-g-class-g63-amg-2020-1\">Grabcad</a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2022-11-07T10:50:07.229183+00:00",
+    "datePublished": "2025-03-24T09:55:08.779876+00:00",
+    "modified": "2025-03-24T09:55:08.794057+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/308760/images/2710687_2d617b5f-fedb-4f1f-8e57-d3297f57ff99/grass-photo-printables-vivid-1.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/308760/images/2710687_2d617b5f-fedb-4f1f-8e57-d3297f57ff99/grass-photo-printables-vivid-1.jpg"
+      },
+      {
+        "filePath": "media/prints/308760/images/2710685_9d646d02-b191-48b4-ba98-7109972c3819/instructables-thumb_1121.jpg"
+      },
+      {
+        "filePath": "media/prints/308760/images/2710693_89364338-6d43-440d-be91-5c80ca5afb03/nightgrass.webp"
+      },
+      {
+        "filePath": "media/prints/308760/images/2710705_95ec8b90-0461-4105-bbf8-0100c341d0d7/p1060109-sqr.jpg"
+      }
+    ],
+    "likesCount": 168,
+    "downloadCount": 1063,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

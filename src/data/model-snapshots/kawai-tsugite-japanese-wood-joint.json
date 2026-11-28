@@ -1,0 +1,42 @@
+{
+  "fetchedAt": "2026-11-28T21:17:11.552Z",
+  "url": "https://www.printables.com/model/975194-kawai-tsugite-japanese-wood-joint",
+  "print": {
+    "id": "975194",
+    "name": "Kawai Tsugite (Japanese Wood Joint)",
+    "slug": "kawai-tsugite-japanese-wood-joint",
+    "summary": "Unique Japanese joint allows connection from three different directions",
+    "description": "<p><strong>Kawai Tsugite</strong> is a fascinating and relatively modern woodworking joint. It's named after its inventor, Professor Naoto Kawai, and it's unique because it allows for the connection of wood from three different directions: horizontal, vertical, and at right angles</p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2024-08-16T12:08:04.759140+00:00",
+    "datePublished": "2025-03-24T09:59:06.710284+00:00",
+    "modified": "2025-03-24T09:59:06.733864+00:00",
+    "license": {
+      "name": "Creative Commons — Public Domain"
+    },
+    "image": {
+      "filePath": "media/prints/975194/images/7445411_27990491-12a0-4bbb-b314-a0e47e062a2d_5508ae51-50ae-4896-8aec-0831c04bafe9/pxl_20240816_115412175mp.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/975194/images/7445411_27990491-12a0-4bbb-b314-a0e47e062a2d_5508ae51-50ae-4896-8aec-0831c04bafe9/pxl_20240816_115412175mp.jpg"
+      },
+      {
+        "filePath": "media/prints/975194/images/7445410_2a8783f2-1034-4499-b40d-873dcd35c625_cda17a36-01cf-4205-a3bf-108b2a5b7b0a/pxl_20240816_115345467.jpg"
+      },
+      {
+        "filePath": "media/prints/975194/images/7445413_3ec43d87-6678-4493-abc2-20ac07e4e6e7_d614e8ea-78f2-441d-8a96-21677d6057c9/pxl_20240816_115431139.jpg"
+      },
+      {
+        "filePath": "media/prints/975194/images/7445412_27f0e621-380f-40d1-beb0-c1f3d9d44074_1eb3bf7c-b99e-4e97-b8fa-97d798e94647/pxl_20240816_115404114.jpg"
+      },
+      {
+        "filePath": "media/prints/975194/images/7445409_4616d7d5-7c4f-45f1-b4fe-985c0103b0f8_2d13f787-266b-454e-a783-1c987eea8c07/pxl_20240816_115342491.jpg"
+      }
+    ],
+    "likesCount": 64,
+    "downloadCount": 311,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

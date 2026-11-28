@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:17:12.576Z",
+  "url": "https://www.printables.com/model/410607-traffic-cones-stackable-design",
+  "print": {
+    "id": "410607",
+    "name": "Traffic cones - Stackable design",
+    "slug": "traffic-cones-stackable-design",
+    "summary": "3D printable traffic cone model for RC projects and scale models. Customizable, and easy to print. Stackable!",
+    "description": "<p>This 3D printable traffic cone is a scale model of a<strong> classic traffic cone.</strong> It features a realistic <strong>cone shape</strong> with a<strong> wide base</strong> and a <strong>pointed top</strong>, making it easy to see and handle. The traffic cone is a <strong>single-piece design</strong>, which means it is easy to print and no assembly required. The traffic cone is ideal for use in RC projects such as obstacle courses, races, or other challenges.</p><p>&nbsp;Various sizes are available, making it ideal for use in architectural models, dioramas, or as a toy for children. You can easily customize the cone with <strong>different colors</strong> or markings to create a unique and eye-catching appearance.</p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p>",
+    "firstPublish": "2023-03-02T13:34:57.331506+00:00",
+    "datePublished": "2025-03-24T09:58:22.609727+00:00",
+    "modified": "2025-03-24T09:58:22.631213+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/410607/images/3429236_1e5eac56-d364-4d63-8bd0-a51055d061c8/traffic-cones-poster.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/410607/images/3429236_1e5eac56-d364-4d63-8bd0-a51055d061c8/traffic-cones-poster.jpg"
+      },
+      {
+        "filePath": "media/prints/410607/images/3429358_f22820a8-0c2f-4dd4-9575-b4a4a2e292e9/traffic-cones-01.png"
+      },
+      {
+        "filePath": "media/prints/410607/images/3429359_5aab2342-fa83-40e5-bcff-ec3b33f62377/screenshot-from-2023-03-02-19-01-32.png"
+      }
+    ],
+    "likesCount": 375,
+    "downloadCount": 1169,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

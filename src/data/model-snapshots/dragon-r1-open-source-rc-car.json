@@ -1,0 +1,48 @@
+{
+  "fetchedAt": "2026-11-28T21:17:13.909Z",
+  "url": "https://www.printables.com/model/240045-dragon-r1-open-source-rc-car",
+  "print": {
+    "id": "240045",
+    "name": "Dragon R1 - Open Source RC car",
+    "slug": "dragon-r1-open-source-rc-car",
+    "summary": "Dragon R1 - An RC race car that's simple and easy to build",
+    "description": "<h3><strong>Features of this Open Source car:</strong></h3><ul><li>Maximum 3D printed parts</li><li>Easy to source hardware</li><li>Simple Assembly</li><li>Easy maintenance and battery access</li><li>Dual wishbone suspension</li><li>Open differential</li><li>Low noise drive (using Blheli ESC)</li><li>Printable with a 200mm size printer</li></ul><h3>Model is<strong> 1/12 scale;</strong></h3><ul><li>length: 396mm</li><li>width: 164mm</li><li>height: 71mm</li></ul><h3>Wiring Diagram:</h3><figure class=\"image\"><img src=\"https://media.printables.com/media/prints/240045/rich_content/4f79890e-928a-4414-90d1-34e3e3aac42b/dragon-r1-connections.png#%7B%22uuid%22%3A%224fe2b24a-e843-44f9-b21f-8ac00f38f632%22%2C%22w%22%3A960%2C%22h%22%3A540%7D\"></figure><figure class=\"media\"><oembed url=\"https://youtu.be/FiOJ_alnoYA\"></oembed></figure><p>The assembly process is divided into 3 main parts:</p><p><strong>1) Rear chassis</strong></p><ul><li>Rear axle</li><li>Differential</li><li>Rear Suspension</li></ul><p><strong>2) Front chassis</strong></p><ul><li>Steering mechanism</li><li>Front suspension</li></ul><p><strong>3) Body assembly</strong></p><ul><li>Base chassis</li><li>Body</li></ul><p><strong>Check out our </strong><a href=\"https://www.instructables.com/3D-Printed-RC-Car-Open-Source/\"><strong>Instructables</strong></a></p><p><strong>Remix Collection: </strong><a href=\"https://www.printables.com/social/303687-rambros/collections/457378\"><strong>Dragon R1 &amp; Remixes</strong></a></p><h4><strong>Update notes:</strong></h4><p>The design has been updated now, It is slightly different from the one shown in video.</p><p>Refer to the following photos for assembly.</p><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/240045/rich_content/11e3ef70-0c95-4a07-b8c5-0b06e6e39dfc/robocar-diff-update.png#%7B%22uuid%22%3A%22abc0634a-c0b3-47aa-9847-5da7d2c327db%22%2C%22w%22%3A2048%2C%22h%22%3A1038%7D\"></figure><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/240045/rich_content/c6f19af5-f2e0-43d9-b49d-253971bd547a/suspension-front-v62.png#%7B%22uuid%22%3A%22a2bf2ae9-a775-4bf7-ac8b-82716f58681f%22%2C%22w%22%3A2048%2C%22h%22%3A1038%7D\"></figure><p><strong>Join our </strong><a href=\"https://discord.gg/3CKbCmZ72G\"><strong>Discord</strong></a></p><h5>3D View:</h5><p><a href=\"https://a360.co/3TPmnef\"><strong>Fusion 360 3D View</strong></a></p><h4><strong>Notes:</strong></h4><ul><li><strong>Cura</strong> <strong>5.0</strong> above is the recommended slicer for this model. Rafts and Supports are generally better in Cura.</li><li>The 3mf files were generated with Cura Slicer. STLs also provided for other slicers.</li><li>The body requires tree supports when using \"touch build plate only\" support option. Please check the print preview before printing. It is better to print the two parts separately.</li></ul><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/240045/rich_content/788f0cc9-f361-4c6e-a93f-4e3cbd1c10c6/cura-body-base.gif#%7B%22uuid%22%3A%22da182b52-324e-4191-a8e0-38d7d6fdebde%22%2C%22w%22%3A800%2C%22h%22%3A500%7D\"></figure><p>&nbsp;</p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2022-07-17T20:32:02.355218+00:00",
+    "datePublished": "2025-03-24T09:53:47.210168+00:00",
+    "modified": "2025-03-24T09:53:47.228186+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/240045/images/2175581_572d92ae-a3c7-42b1-afcb-ce10c328c366/cover-photo5.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/240045/images/2175581_572d92ae-a3c7-42b1-afcb-ce10c328c366/cover-photo5.jpg"
+      },
+      {
+        "filePath": "media/prints/240045/images/2205818_f2e6b188-b173-4fa5-aea3-a6d9ce0cfaaa/test-print.png"
+      },
+      {
+        "filePath": "media/prints/240045/images/2198462_9fb519dc-a682-4daa-b558-0cb978903ac8/side-view_1251.jpg"
+      },
+      {
+        "filePath": "media/prints/240045/images/2170158_22c9be33-a4ce-45d1-a7a1-fb2a2b527192/robocar6.jpg"
+      },
+      {
+        "filePath": "media/prints/240045/images/2197002_1320f055-fbb4-4604-8e01-aa7cfa597167/turning3.gif"
+      },
+      {
+        "filePath": "media/prints/240045/images/2175587_07eea639-9fb0-4cb1-b230-ac8d66766709/hardware.jpg"
+      },
+      {
+        "filePath": "media/prints/240045/images/2175586_0943d1d0-73ab-4347-b0b6-0391d519958f/electronics.jpg"
+      }
+    ],
+    "likesCount": 2362,
+    "downloadCount": 4848,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

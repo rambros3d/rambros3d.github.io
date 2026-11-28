@@ -1,0 +1,39 @@
+{
+  "fetchedAt": "2026-11-28T21:17:08.581Z",
+  "url": "https://www.printables.com/model/346663-train-tracks-dragon-railway",
+  "print": {
+    "id": "346663",
+    "name": "Train Tracks - Dragon Railway",
+    "slug": "train-tracks-dragon-railway",
+    "summary": "3D printed tracks for 3D printed model railway",
+    "description": "<figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/346663/rich_content/4f414183-6d1a-40e9-84c5-6fc08c7f13c3/teaser2.gif#%7B%22uuid%22%3A%22f3144ff8-f4a6-41a5-8838-bd991f61af37%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><h3>Train Tracks - Dragon Railway</h3><ul><li>S - Scale (1/64)</li><li>22.5mm size (Standard gauge)</li></ul><p>The train tracks are a part of the <a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway</strong></a></p><p>Recommended Radius : Minimum <strong>400mm</strong></p><h4><strong>Whats included:</strong></h4><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/346663/rich_content/03d4b936-a152-408b-b2ee-8c9fe911b1a8/passby.gif#%7B%22uuid%22%3A%22258b709f-d19f-47f0-929b-24f1ace3ef5e%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><p><strong>Straight tracks</strong></p><ul><li>50mm</li><li>100mm</li><li>150mm</li><li>200mm</li><li>250mm</li><li>300mm</li></ul><p><strong>Curved tracks</strong></p><ul><li>Radius 300mm - 7.5°,15°,22.5°,30°,45°</li><li>Radius 350mm - 7.5°,15°,22.5°,30°</li><li>Radius 400mm - 7.5°,15°,22.5°,30°</li><li>Radius 500mm - 5°,7.5°,10°,15°,22.5°,30°</li><li>Radius 600mm - 5°,7.5°,10°,15°,22.5°</li><li>Radius 700mm - 5°,7.5°,10°,15°,22.5°</li><li>Radius 800mm - 5°,7.5°,10°,15°</li><li>Radius 1000mm - 5°,7.5°,10°,15°</li></ul><p><strong>Crossings</strong></p><ul><li>Crossing L100mm 30°</li><li>Crossing L100mm 90°</li></ul><p><strong>Turnouts</strong></p><ul><li>Single - R400 30°</li><li>Single - R500 22.5°</li><li>Single - R600 22.5°</li><li>Split - R400 22.5°</li><li>Split - R500 22.5°</li><li>Split - R600 15°</li></ul><p>Assembly manual:</p><ul><li><a href=\"https://docs.google.com/presentation/d/13ssiwrRcDHxb4u8dUvVrDyZWkfb2HmAKXNCPZOk1V1w/edit?usp=sharing\"><strong>Google docs</strong></a></li></ul><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><a href=\"https://www.buymeacoffee.com/rambros\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=rambros&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Comic&amp;outline_colour=000000&amp;coffee_colour=ffffff\"></a></p><figure class=\"media\"><oembed url=\"https://youtu.be/SFDSUE1-vPA\"></oembed></figure><p><strong>Print Settings:</strong></p><p>Cura Files (or)</p><ul><li>Layer Height - 0.2mm</li><li>Wall Thickness - 0.8mm</li><li>Top Thickness - 0.8mm</li><li>Bottom Thickness - None</li><li>Infill - None</li><li>Bridging Enabled</li><li>Colling 100%</li><li>2 Skirt Lines With 0mm Distance</li></ul>",
+    "firstPublish": "2022-12-29T16:13:31.521444+00:00",
+    "datePublished": "2025-06-07T09:02:53.769718+00:00",
+    "modified": "2025-06-07T09:02:53.786551+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/346663/images/3206269_71df6b0f-4117-42d2-acd3-dab44d27c963/tracklayout_20230119.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/346663/images/3206269_71df6b0f-4117-42d2-acd3-dab44d27c963/tracklayout_20230119.jpg"
+      },
+      {
+        "filePath": "media/prints/346663/images/3206274_6a339669-4010-41de-9d26-fb7ad8782f74/track-photo.jpg"
+      },
+      {
+        "filePath": "media/prints/346663/images/2996555_6fab78dd-567a-40df-9fc9-dff79fd26882/track-screenshot_431.jpg"
+      },
+      {
+        "filePath": "media/prints/346663/images/3206270_5f09909b-a7e4-4dac-98fb-5b73a898f0b9/track_219.jpg"
+      }
+    ],
+    "likesCount": 409,
+    "downloadCount": 3505,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

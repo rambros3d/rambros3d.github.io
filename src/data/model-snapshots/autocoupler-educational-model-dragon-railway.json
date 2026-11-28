@@ -1,0 +1,45 @@
+{
+  "fetchedAt": "2026-11-28T21:17:10.332Z",
+  "url": "https://www.printables.com/model/1072842-autocoupler-educational-model-dragon-railway",
+  "print": {
+    "id": "1072842",
+    "name": "AutoCoupler Educational Model - Dragon Railway",
+    "slug": "autocoupler-educational-model-dragon-railway",
+    "summary": "Cutaway Model of Dragon Railway AutoCoupler",
+    "description": "<h3><strong>AutoCoupler</strong></h3><p>Cutaway educational model of an automatic coupler designed for 3D printed model trains. The coupling can be disengaged with very little force.</p><p><strong>Original </strong><a href=\"https://www.printables.com/model/346775-autocoupler-dragon-railway\"><strong>Auto Coupler</strong></a></p><p><strong>Check out the&nbsp;</strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><h5><strong>Print settings:&nbsp;</strong></h5><p>Cura 3MF file</p>",
+    "firstPublish": "2024-11-15T06:39:37.243606+00:00",
+    "datePublished": "2025-03-24T10:00:06.435689+00:00",
+    "modified": "2025-03-24T10:00:06.458574+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/1072842/images/8123725_b81bbf93-2e4b-4334-8798-cac7bb47eab7_9e96ea58-bdee-4ff3-83fd-d5df5b44eb97/auto-coupler-thumb-printables1.jpg"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/1072842/images/8123725_b81bbf93-2e4b-4334-8798-cac7bb47eab7_9e96ea58-bdee-4ff3-83fd-d5df5b44eb97/auto-coupler-thumb-printables1.jpg"
+      },
+      {
+        "filePath": "media/prints/1072842/images/8124455_30b5a2cf-4e36-4499-8caf-1caacf487ed8_a2dc07aa-3255-4989-8516-52ee32d2a6cb/autocoupler-gif-printables-big.gif"
+      },
+      {
+        "filePath": "media/prints/1072842/images/8123768_df42e94e-3812-4c37-8481-e42b1774dae1_433465a1-8e8e-472c-9b0a-f2ef15908b54/autocoupler-2.jpg"
+      },
+      {
+        "filePath": "media/prints/1072842/images/8123765_c0f8c02f-2f46-442a-8cc1-f2ed7fa89616_74d0523b-3dc3-4339-bdb4-af0859408305/autocoupler-1.jpg"
+      },
+      {
+        "filePath": "media/prints/1072842/images/8123770_8640c0e0-841d-4bf7-a4d6-564a14738917_4c93e05d-15a8-4e3e-9e3c-a2ac53b590fc/autocoupler-3.jpg"
+      },
+      {
+        "filePath": "media/prints/1072842/images/8123771_b9293bb8-4c83-44ef-89f3-579b47df2493_c0a7b0d2-5702-4c85-afb5-1142dcb33610/autocoupler-4.jpg"
+      }
+    ],
+    "likesCount": 1398,
+    "downloadCount": 2236,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}

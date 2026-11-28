@@ -1,0 +1,36 @@
+{
+  "fetchedAt": "2026-11-28T21:16:58.792Z",
+  "url": "https://www.printables.com/model/1093272-auto-coupler-v2-dragon-railway",
+  "print": {
+    "id": "1093272",
+    "name": "Auto Coupler V2 - Dragon Railway",
+    "slug": "auto-coupler-v2-dragon-railway",
+    "summary": "Automatic Coupler with easy release mechanism",
+    "description": "<h3>AutoCoupler - Dragon Railway</h3><p>1/64 Scale</p><p>Automatic coupler designed for 3D printed model trains. The coupling can be disengaged with very little force.</p><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/1093272/rich_content/af44c72c-922b-4235-bec7-f14138e2af30/autocoupler1.gif#%7B%22uuid%22%3A%22889125a4-910b-44b8-8285-7dadde7656b6%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><p><strong>Assembly Manual:</strong></p><ul><li><a href=\"https://docs.google.com/presentation/d/1zQUbahU7pbwpu5ngzeR4oevU0sk6E2ME24R41ffOd8k/edit?usp=sharing\"><strong>Google docs</strong></a></li></ul><figure class=\"image image-style-align-center image_resized\" style=\"width:75%;\"><img src=\"https://media.printables.com/media/prints/1093272/rich_content/4a46bb2a-18e2-4cc0-a7b7-708d0472e9c8/dragon-auto-coupler-assembly.jpg#%7B%22uuid%22%3A%2254cfafa9-569f-4ff9-b19d-67b1ba4bf3da%22%2C%22w%22%3A810%2C%22h%22%3A540%7D\"></figure><h5><strong>Hardware required:</strong></h5><figure class=\"image image-style-align-right image_resized\" style=\"width:50%;\"><img src=\"https://media.printables.com/media/prints/1093272/rich_content/fb884834-d9af-44a7-939f-2edc7531f2cf/teaser2.gif#%7B%22uuid%22%3A%22fd1ed151-c926-4494-a859-e6069c97369a%22%2C%22w%22%3A600%2C%22h%22%3A450%7D\"></figure><ul><li>M2 4mm screw per each coupler</li></ul><p><strong>Used by:</strong></p><p>All Dragon Railway Locomotives and Wagons</p><p><strong>Check out the </strong><a href=\"https://www.printables.com/@rambros/collections/406299\"><strong>Dragon Railway ecosystem!</strong></a></p><p><strong>Join our :</strong><a href=\"https://discord.gg/cRW9Npzt3h\"><strong>Discord</strong></a></p><p><strong>If you are happy, </strong><a href=\"https://buymeacoffee.com/rambros\"><strong>Buymeacoffee!!</strong></a></p><h5><strong>Print Settings:</strong><br>Cura Files (or)</h5><ul><li>Layer Height - 0.1mm</li><li>Wall Thickness - 0.4mm</li><li>Top Bottom Thickness - 0.8mm</li><li>Build Plate Adhesion - Raft</li><li>Supports - Buildplate only</li><li>Bridging Enabled</li><li>Colling 100%</li></ul>",
+    "firstPublish": "2024-12-02T07:14:35.390766+00:00",
+    "datePublished": "2025-06-09T06:39:10.523767+00:00",
+    "modified": "2025-06-09T06:39:10.540556+00:00",
+    "license": {
+      "name": "Creative Commons — Attribution"
+    },
+    "image": {
+      "filePath": "media/prints/e8656226-37cf-4fd1-b248-8b8c615efd25/images/9905127_6b2c6c2c-fd13-40b6-931f-f2c04ed06981_03d92e2a-422e-47b7-866c-dd989fa7a093/prespective-copy.png"
+    },
+    "images": [
+      {
+        "filePath": "media/prints/e8656226-37cf-4fd1-b248-8b8c615efd25/images/9905127_6b2c6c2c-fd13-40b6-931f-f2c04ed06981_03d92e2a-422e-47b7-866c-dd989fa7a093/prespective-copy.png"
+      },
+      {
+        "filePath": "media/prints/1093272/images/8266769_2c95f2eb-10ec-40ce-96e3-86b60e0c145c_9ad7fc3b-2cff-46e6-ae1c-552d426acb4c/coupler-transparent-1.png"
+      },
+      {
+        "filePath": "media/prints/1093272/images/8266773_3a76a6b0-9fd0-4d4b-b0fe-47b81e481af2_f1964c4a-254c-4a1a-b43a-36a54a1deaaf/locomotive-coupler.png"
+      }
+    ],
+    "likesCount": 55,
+    "downloadCount": 683,
+    "user": {
+      "handle": "rambros"
+    }
+  }
+}
