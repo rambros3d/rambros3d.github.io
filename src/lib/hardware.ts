@@ -30,11 +30,12 @@ export interface ProjectSource {
 }
 
 export interface ResolvedHardwareProject {
-  name: string;
-  projectId: string;
-  tagline: string;
+  project_name: string;
+  project_id: string;
+  summary: string;
   thumbnail: string;
-  html: string;
+  /** Rendered description body. */
+  description: string;
   oshwlab: OshwlabMetadata | null;
   /** Created comes from OSHWLab only; empty when no OSHWLab source exists. */
   createdAt: string;
@@ -52,6 +53,7 @@ interface HastNode {
   tagName?: string;
   properties?: Record<string, unknown>;
   children?: HastNode[];
+  value?: string;
 }
 
 interface MdastNode {
@@ -71,7 +73,7 @@ interface RewriteContext {
 }
 
 interface ResolvedContent {
-  html: string;
+  description: string;
   image: string;
   heading: string;
   url: string;
@@ -375,6 +377,74 @@ const rehypeRewriteUrls = (context: RewriteContext): Plugin<[], HastNode> => () 
   });
 };
 
+export function isImageOnlyParagraph(node: HastNode): boolean {
+  if (node.type !== 'element' || node.tagName !== 'p') {
+    return false;
+  }
+  const meaningful = (node.children ?? []).filter(
+    (child) => child.type === 'element' || (child.type === 'text' && Boolean(child.value?.trim())),
+  );
+  return meaningful.length === 1 && meaningful[0].tagName === 'img';
+}
+
+/** Group runs of three or more image-only paragraphs into a gallery. */
+export const rehypeGallery: Plugin<[], HastNode> = () => (tree) => {
+  const transform = (parent: HastNode): void => {
+    const children = parent.children ?? [];
+    const grouped: HastNode[] = [];
+    let index = 0;
+
+    while (index < children.length) {
+      if (!isImageOnlyParagraph(children[index])) {
+        grouped.push(children[index]);
+        index += 1;
+        continue;
+      }
+      let end = index;
+      const images: HastNode[] = [];
+      while (end < children.length) {
+        const node = children[end];
+        if (isImageOnlyParagraph(node)) {
+          images.push(node);
+        } else if (!(node.type === 'text' && !node.value?.trim())) {
+          break;
+        }
+        end += 1;
+      }
+      if (images.length >= 3) {
+        grouped.push({
+          type: 'element',
+          tagName: 'div',
+          properties: { className: ['hardware-gallery'] },
+          children: images.map((paragraph) => {
+            const image = (paragraph.children ?? []).find(
+              (child) => child.type === 'element' && child.tagName === 'img',
+            ) as HastNode;
+            image.properties = { ...(image.properties ?? {}), loading: image.properties?.loading ?? 'lazy' };
+            return {
+              type: 'element',
+              tagName: 'figure',
+              properties: { className: ['hardware-gallery-item'] },
+              children: [image],
+            };
+          }),
+        });
+      } else {
+        grouped.push(...children.slice(index, end));
+      }
+      index = end;
+    }
+
+    parent.children = grouped;
+    for (const child of grouped) {
+      if (child.children) {
+        transform(child);
+      }
+    }
+  };
+  transform(tree);
+};
+
 // Sanitization runs before KaTeX so the generated MathML and HTML are not stripped.
 const contentSchema: Schema = {
   ...defaultSchema,
@@ -382,7 +452,7 @@ const contentSchema: Schema = {
     ...defaultSchema.attributes,
     pre: [['className', 'mermaid']],
     code: [['className', /^language-./, /^math-/]],
-    img: [...(defaultSchema.attributes?.img ?? []), 'alt', 'title', 'width', 'height'],
+    img: [...(defaultSchema.attributes?.img ?? []), 'alt', 'title', 'width', 'height', 'loading'],
   },
 };
 
@@ -411,6 +481,7 @@ export function renderMarkdown(markdown: string, context: RewriteContext): strin
     .use(rehypeRaw)
     .use(rehypeSanitize, contentSchema)
     .use(rehypeRewriteUrls(context))
+    .use(rehypeGallery)
     .use(rehypeKatex)
     .use(rehypeStringify);
 
@@ -423,16 +494,17 @@ export function renderHtml(html: string, context: RewriteContext): string {
     .use(rehypeParse, { fragment: true })
     .use(rehypeSanitize, contentSchema)
     .use(rehypeRewriteUrls(context))
+    .use(rehypeGallery)
     .use(rehypeStringify);
 
   return String(processor.processSync(html));
 }
 
 /** Tagline suffix of a GitHub README H1, or an empty string when absent. */
-function readmeHeading(markdown: string, name: string): string {
+function readmeHeading(markdown: string, project_name: string): string {
   const heading = markdown.match(/^#\s+(.+?)\s*$/m)?.[1] ?? '';
   const plain = heading.replace(/[*_`]/g, '').trim();
-  const prefix = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:]\\s*`, 'i');
+  const prefix = new RegExp(`^${project_name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:]\\s*`, 'i');
   const suffix = plain.replace(prefix, '').trim();
   return suffix === plain ? '' : suffix;
 }
@@ -497,13 +569,13 @@ export async function resolveHardwareProject(
 ): Promise<ResolvedHardwareProject> {
   const source = entry.link ? parseProjectLink(entry.link) : null;
   const oshwlabUrl = entry.oshwlab?.trim() || '';
-  const projectId = entry.projectId ?? source?.repo ?? oshwlabSlug(oshwlabUrl) ?? entry.name;
+  const project_id = entry.project_id ?? source?.repo ?? oshwlabSlug(oshwlabUrl) ?? entry.project_name;
 
   const oshwlabPromise = oshwlabUrl ? fetchOshwlabMetadata(oshwlabUrl, fetchImpl) : Promise.resolve(null);
-  // With an explicit tagline and no OSHWLab source or snapshot, neither
+  // With an explicit summary and no OSHWLab source or snapshot, neither
   // description nor pushed_at can affect the output, so skip the API call.
   const needsGithubMetadata = Boolean(source)
-    && !(entry.tagline?.trim() && !oshwlabUrl && !hasHardwareSnapshot(projectId));
+    && !(entry.summary?.trim() && !oshwlabUrl && !hasHardwareSnapshot(project_id));
   const githubMetadataPromise = needsGithubMetadata && source
     ? fetchGitHubMetadata(source.owner, source.repo, fetchImpl)
     : Promise.resolve({ description: '', pushedAt: '' });
@@ -519,69 +591,69 @@ export async function resolveHardwareProject(
         throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
       }
       const markdown = await response.text();
-      const html = renderMarkdown(markdown, githubRewriteContext(source));
+      const description = renderMarkdown(markdown, githubRewriteContext(source));
       content = {
-        html,
-        image: firstImage(html),
-        heading: readmeHeading(markdown, entry.name),
+        description,
+        image: firstImage(description),
+        heading: readmeHeading(markdown, entry.project_name),
         url: source.readmeUrl,
       };
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       githubAttempt = `${source.readmeUrl} (${detail})`;
       console.warn(
-        `[hardware] GitHub README unavailable for "${entry.name}" (${projectId}) at ${source.readmeUrl}: ${detail}. Trying OSHWLab content.`,
+        `[hardware] GitHub README unavailable for "${entry.project_name}" (${project_id}) at ${source.readmeUrl}: ${detail}. Trying OSHWLab content.`,
       );
     }
   }
 
   let oshwlab = await oshwlabPromise;
   if (oshwlabUrl && !oshwlab) {
-    const snapshot = await loadHardwareSnapshot(projectId, oshwlabUrl);
+    const snapshot = await loadHardwareSnapshot(project_id, oshwlabUrl);
     if (snapshot) {
       oshwlab = snapshot;
       console.warn(
-        `[hardware] Using OSHWLab snapshot for "${entry.name}" (${projectId}); fetchedAt=${snapshot.fetchedAt}.`,
+        `[hardware] Using OSHWLab snapshot for "${entry.project_name}" (${project_id}); fetchedAt=${snapshot.fetchedAt}.`,
       );
     }
   }
 
   if (!content && oshwlab?.content) {
     const context = oshwlabRewriteContext(oshwlab.sourceUrl);
-    const html = oshwlab.textEditorType === 'html'
+    const description = oshwlab.textEditorType === 'html'
       ? renderHtml(oshwlab.content, context)
       : renderMarkdown(oshwlab.content, context);
-    content = { html, image: '', heading: '', url: oshwlab.sourceUrl };
+    content = { description, image: '', heading: '', url: oshwlab.sourceUrl };
   }
 
   if (!content) {
     const oshwlabAttempt = oshwlabUrl || 'no OSHWLab URL configured';
     throw new Error(
-      `Failed to load documentation for project "${entry.name}" (${projectId}): GitHub source ${githubAttempt}; OSHWLab source ${oshwlabAttempt} yielded no content.`,
+      `Failed to load documentation for project "${entry.project_name}" (${project_id}): GitHub source ${githubAttempt}; OSHWLab source ${oshwlabAttempt} yielded no content.`,
     );
   }
 
   const githubMetadata = await githubMetadataPromise;
-  const tagline = entry.tagline?.trim()
+  const summary = entry.summary?.trim()
     || githubMetadata.description
     || oshwlab?.introduction
     || content.heading
-    || projectId;
+    || project_id;
   const thumbnail = entry.thumbnail?.trim() || content.image || oshwlab?.thumb || '';
   const createdAt = oshwlab?.createdAt || '';
   const updatedAt = oshwlab ? laterIso(oshwlab.updatedAt, githubMetadata.pushedAt) : '';
 
   return {
-    name: entry.name,
+    project_name: entry.project_name,
     link: entry.link,
     oshwlabUrl: oshwlabUrl || undefined,
     githubUrl: source?.githubUrl,
     sourceUrl: content.url,
     sourceKind: source && content.url === source.readmeUrl ? 'github' : 'oshwlab',
-    projectId,
-    tagline,
+    project_id,
+    summary,
     thumbnail,
-    html: content.html,
+    description: content.description,
     oshwlab,
     createdAt,
     updatedAt,

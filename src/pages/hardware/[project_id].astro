@@ -6,7 +6,7 @@ import { formatOshwlabDate, loadHardwareProjects } from '../../lib/hardware.ts';
 export async function getStaticPaths() {
   const projects = await loadHardwareProjects();
   return projects.map((project) => ({
-    params: { projectId: project.projectId },
+    params: { project_id: project.project_id },
     props: { project },
   }));
 }
@@ -15,15 +15,16 @@ const { project } = Astro.props;
 ---
 
 <LandingLayout
-  title={`${project.name} | RamBros 3D`}
-  description={project.tagline}
+  title={`${project.project_name} | RamBros 3D`}
+  description={project.summary}
   docsLink="/home/"
 >
   <article class="py-12 px-4">
     <div class="max-w-5xl mx-auto mb-10">
       <p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">PCB Project</p>
-      <h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">{project.name}</h1>
-      <p class="text-base-content/70 mt-3">{project.tagline}</p>
+      <h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">{project.project_name}</h1>
+      <p class="text-xs uppercase tracking-wide text-base-content/50 mt-4">Summary</p>
+      <p class="text-base-content/70 mt-1">{project.summary}</p>
       {project.oshwlab && (
         <dl class="flex flex-wrap gap-x-8 gap-y-3 mt-5 text-sm border-y border-base-content/10 py-4">
           <div>
@@ -45,8 +46,16 @@ const { project } = Astro.props;
       </a>
     </div>
 
-    <div class="hardware-readme mx-auto max-w-5xl bg-base-200 rounded-2xl border border-base-content/5 p-6 md:p-10" set:html={project.html}></div>
+    <h2 class="text-2xl font-bold mb-4 max-w-5xl mx-auto" style="font-family: 'Belanosima', sans-serif;">Description</h2>
+    <div class="hardware-readme mx-auto max-w-5xl bg-base-200 rounded-2xl border border-base-content/5 p-6 md:p-10" set:html={project.description}></div>
   </article>
+
+  <dialog id="hardware-lightbox" class="hardware-lightbox bg-base-200 text-base-content rounded-2xl p-4 w-11/12 max-w-5xl" aria-label="Image preview">
+    <div class="flex justify-end">
+      <button type="button" id="hardware-lightbox-close" class="btn btn-sm btn-outline">Close</button>
+    </div>
+    <img id="hardware-lightbox-image" alt="" />
+  </dialog>
 </LandingLayout>
 
 <style is:global>
@@ -106,6 +115,24 @@ const { project } = Astro.props;
     text-align: center;
   }
   .hardware-readme pre.mermaid svg { max-width: 100%; height: auto; }
+  .hardware-readme .hardware-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.25em 0;
+  }
+  @media (min-width: 768px) {
+    .hardware-readme .hardware-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .hardware-readme .hardware-gallery figure { margin: 0; }
+  .hardware-readme .hardware-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+  .hardware-lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }
+  .hardware-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin-top: 0.5rem; }
 </style>
 
 <script>
@@ -115,5 +142,34 @@ const { project } = Astro.props;
   const diagrams = document.querySelectorAll<HTMLElement>('pre.mermaid');
   if (diagrams.length > 0) {
     void mermaid.run({ nodes: diagrams });
+  }
+
+  const lightbox = document.getElementById('hardware-lightbox') as HTMLDialogElement | null;
+  const lightboxImage = document.getElementById('hardware-lightbox-image') as HTMLImageElement | null;
+  const closeButton = document.getElementById('hardware-lightbox-close');
+  if (lightbox && lightboxImage && closeButton) {
+    document.querySelectorAll<HTMLImageElement>('.hardware-gallery img').forEach((image) => {
+      image.tabIndex = 0;
+      const open = () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.showModal();
+      };
+      image.addEventListener('click', open);
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+    closeButton.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+    lightbox.addEventListener('cancel', () => lightboxImage.removeAttribute('src'));
+    lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
   }
 </script>

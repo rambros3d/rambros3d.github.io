@@ -49,9 +49,9 @@ function asText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function projectIdFor(entry: (typeof hardwareProjects)[number]): string {
-  if (entry.projectId) {
-    return entry.projectId;
+function idForEntry(entry: (typeof hardwareProjects)[number]): string {
+  if (entry.project_id) {
+    return entry.project_id;
   }
   if (entry.link) {
     const segments = new URL(entry.link).pathname.split('/').filter(Boolean);
@@ -63,15 +63,15 @@ function projectIdFor(entry: (typeof hardwareProjects)[number]): string {
     .split('/').filter(Boolean).pop() ?? '';
 }
 
-function validateId(projectId: string): void {
-  if (!/^[\w.-]+$/.test(projectId)) {
-    throw new Error(`Invalid snapshot project id: ${projectId}`);
+function validateId(project_id: string): void {
+  if (!/^[\w.-]+$/.test(project_id)) {
+    throw new Error(`Invalid snapshot project id: ${project_id}`);
   }
 }
 
-export function snapshotPath(projectId: string, outputDir = DEFAULT_SNAPSHOT_DIR): string {
-  validateId(projectId);
-  return path.join(outputDir, `${projectId}.json`);
+export function snapshotPath(project_id: string, outputDir = DEFAULT_SNAPSHOT_DIR): string {
+  validateId(project_id);
+  return path.join(outputDir, `${project_id}.json`);
 }
 
 /** Convert scraped data into the committed snapshot schema. */
@@ -109,9 +109,9 @@ function fromSnapshot(data: HardwareSnapshotData, fallbackUrl: string): OshwlabM
 }
 
 /** Check for a committed snapshot without reading it. */
-export function hasHardwareSnapshot(projectId: string, outputDir = DEFAULT_SNAPSHOT_DIR): boolean {
+export function hasHardwareSnapshot(project_id: string, outputDir = DEFAULT_SNAPSHOT_DIR): boolean {
   try {
-    return fsSync.existsSync(snapshotPath(projectId, outputDir));
+    return fsSync.existsSync(snapshotPath(project_id, outputDir));
   } catch {
     return false;
   }
@@ -119,12 +119,12 @@ export function hasHardwareSnapshot(projectId: string, outputDir = DEFAULT_SNAPS
 
 /** Read a committed snapshot. A missing or malformed file is non-fatal. */
 export async function loadHardwareSnapshot(
-  projectId: string,
+  project_id: string,
   url: string,
   outputDir = DEFAULT_SNAPSHOT_DIR,
 ): Promise<OshwlabMetadata | null> {
   try {
-    const raw = await fs.readFile(snapshotPath(projectId, outputDir), 'utf8');
+    const raw = await fs.readFile(snapshotPath(project_id, outputDir), 'utf8');
     const data = JSON.parse(raw) as HardwareSnapshotData;
     if (typeof data.content !== 'string' || !asText(data.fetchedAt)) {
       throw new Error('snapshot is missing content or fetchedAt');
@@ -132,7 +132,7 @@ export async function loadHardwareSnapshot(
     return fromSnapshot(data, url);
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
-    console.warn(`[hardware] OSHWLab snapshot unavailable for ${projectId}: ${detail}`);
+    console.warn(`[hardware] OSHWLab snapshot unavailable for ${project_id}: ${detail}`);
     return null;
   }
 }
@@ -155,11 +155,11 @@ export async function refreshHardwareSnapshots(
     }
     const metadata = await parseLiveOshwlab(entry.oshwlab, fetchImpl);
     if (!metadata) {
-      console.warn(`[hardware] Snapshot refresh skipped for ${entry.name}: live OSHWLab data unavailable.`);
+      console.warn(`[hardware] Snapshot refresh skipped for ${entry.project_name}: live OSHWLab data unavailable.`);
       continue;
     }
-    const projectId = projectIdFor(entry);
-    const target = snapshotPath(projectId, outputDir);
+    const project_id = idForEntry(entry);
+    const target = snapshotPath(project_id, outputDir);
     const snapshot = toSnapshot(metadata, options.fetchedAt ?? new Date().toISOString());
     await fs.writeFile(target, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
     written.push(target);

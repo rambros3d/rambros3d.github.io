@@ -20,16 +20,87 @@ const projects = await loadHardwareProjects();
 					Design files, pinouts and assembly notes for the RamBros open-source PCB projects.
 				</p>
 			</div>
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+			<div class="flex flex-col sm:flex-row gap-3 mb-6">
+				<label class="flex-1 text-sm">
+					<span class="block mb-1 text-base-content/60">Search projects</span>
+					<input id="hardware-search" type="search" placeholder="Name, summary or id" autocomplete="off" class="input input-bordered w-full" />
+				</label>
+				<label class="text-sm sm:w-64">
+					<span class="block mb-1 text-base-content/60">Sort by</span>
+					<select id="hardware-sort" class="select select-bordered w-full">
+						<option value="created">Created, newest first</option>
+						<option value="updated">Updated, newest first</option>
+					</select>
+				</label>
+			</div>
+			<p id="hardware-no-match" class="text-center text-base-content/60 py-8" hidden>No projects match the current search.</p>
+			<div id="hardware-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 				{projects.map((project) => (
 					<ProjectCard
-						href={`/hardware/${project.projectId}`}
-						name={project.name}
-						tagline={project.tagline}
+						href={`/hardware/${project.project_id}`}
+						project_name={project.project_name}
+						summary={project.summary}
 						thumbnail={project.thumbnail}
+						project_id={project.project_id}
+						createdAt={project.createdAt}
+						updatedAt={project.updatedAt}
 					/>
 				))}
 			</div>
 		</div>
 	</section>
 </LandingLayout>
+
+<style is:global>
+	[data-project-name][hidden] { display: none !important; }
+</style>
+
+<script is:inline>
+	(() => {
+		const grid = document.getElementById('hardware-grid');
+		const search = document.getElementById('hardware-search');
+		const sort = document.getElementById('hardware-sort');
+		const empty = document.getElementById('hardware-no-match');
+		if (!grid || !search || !sort || !empty) return;
+		const cards = Array.from(grid.querySelectorAll('[data-project-name]'));
+
+		/* hardware-order-start */
+		function hardwareOrder(items, query, sortKey) {
+			const needle = String(query || '').trim().toLowerCase();
+			const matching = items.filter((item) => {
+				const fields = [item.dataset.projectName, item.dataset.summary, item.dataset.projectId];
+				return fields.some((value) => String(value || '').toLowerCase().includes(needle));
+			});
+			const dateKey = sortKey === 'updated' ? 'updated' : 'created';
+			const dateOf = (item) => {
+				const value = item.dataset[dateKey];
+				if (!value) return null;
+				const time = new Date(value).getTime();
+				return Number.isNaN(time) ? null : time;
+			};
+			return matching.sort((a, b) => {
+				const aDate = dateOf(a);
+				const bDate = dateOf(b);
+				if (aDate === null && bDate !== null) return 1;
+				if (bDate === null && aDate !== null) return -1;
+				if (aDate !== null && bDate !== null && aDate !== bDate) return bDate - aDate;
+				return String(a.dataset.projectName || '').localeCompare(String(b.dataset.projectName || ''));
+			});
+		}
+		/* hardware-order-end */
+
+		function apply() {
+			const visible = hardwareOrder(cards, search.value, sort.value);
+			const visibleSet = new Set(visible);
+			for (const card of cards) card.hidden = !visibleSet.has(card);
+			empty.hidden = visible.length > 0;
+			const fragment = document.createDocumentFragment();
+			for (const card of visible) fragment.appendChild(card);
+			for (const card of cards) if (!visibleSet.has(card)) fragment.appendChild(card);
+			grid.appendChild(fragment);
+		}
+		search.addEventListener('input', apply);
+		sort.addEventListener('change', apply);
+		apply();
+	})();
+</script>

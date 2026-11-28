@@ -91,9 +91,9 @@ const projects = await loadHardwareProjects();
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 			{projects.map((project) => (
 				<ProjectCard
-					href={`/hardware/${project.projectId}`}
-					name={project.name}
-					tagline={project.tagline}
+					href={`/hardware/${project.project_id}`}
+					project_name={project.project_name}
+					summary={project.summary}
 					thumbnail={project.thumbnail}
 				/>
 			))}

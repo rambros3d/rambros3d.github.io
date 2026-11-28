@@ -58,3 +58,28 @@
 
 - [x] 9.1 Run `npm run build`; verify `dist/hardware/index.html`, `dist/hardware/FishyServo/index.html` and `dist/hardware/Miniata/index.html` exist and the sitemap includes all three routes.
 - [x] 9.2 Inspect both built project pages; verify math is present in static HTML, diagrams are initialized by the bundled script, images load, relative links point to GitHub, and no reproduction cost text appears.
+
+## 10. Hardware listing controls
+
+- [x] 10.1 Add a search input and sort select to `src/pages/hardware/index.astro` with a page-scoped inline script; verify all cards remain in static HTML and are visible without JavaScript.
+- [x] 10.2 Implement case-insensitive search across project_name, summary and project_id; verify a query filters cards, a no-match message appears, and clearing the query restores all cards.
+- [x] 10.3 Implement sort by created date descending as default and updated date descending as the alternative, with date-less projects last and project_name A-Z ties; verify with stubbed projects including one without dates.
+- [x] 10.4 Verify search and sort work together and that both controls are keyboard accessible.
+
+## 11. Card thumbnails
+
+- [x] 11.1 Replace the fixed `h-40` thumbnail container in `ProjectCard.astro` with `aspect-[3/2]` and `object-cover`; verify `/hardware/` and homepage cards render 3:2 at mobile and desktop widths, including the no-image fallback.
+- [x] 11.2 Run `npm run build` and verify card links, project names and summaries are unchanged in both grids.
+
+## 12. Description gallery
+
+- [x] 12.1 Add a local rehype transform that groups runs of three or more consecutive image-only paragraphs into a `hardware-gallery` container; verify a stubbed description with three images produces one group and a two-image run stays inline.
+- [x] 12.2 Style the gallery as two columns on small screens and three from md up, and add a native `<dialog>` lightbox with a small page-scoped script; verify click-to-open, Escape/close control and keyboard access in headless Chromium.
+- [x] 12.3 Verify rewritten image URLs, alt text and lazy loading survive the transform, and that single images and card thumbnails are unaffected.
+
+## 13. Nomenclature rename
+
+- [x] 13.1 Rename data keys and TypeScript fields to `project_name`, `project_id`, `summary` and `description` across `src/data/hardware.ts`, `src/lib/hardware.ts` and `src/lib/hardware-snapshots.ts`.
+- [x] 13.2 Rename the dynamic route file to `src/pages/hardware/[project_id].astro`, update `getStaticPaths()` params, and update card props and both grids including the homepage section.
+- [x] 13.3 Change visible labels to Summary and Description, with a Description heading above the rendered body; verify no "tagline" identifier or label remains in hardware code or UI.
+- [x] 13.4 Run `npm run check`, `npm run build` and `openspec validate hardware-portfolio --strict`; verify project URLs are unchanged and all three routes still exist in `dist/`.

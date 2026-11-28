@@ -1,30 +1,30 @@
-# Spec Delta
+# hardware-portfolio Specification
 
 ## Purpose
 
 Presents PCB projects from GitHub and OSHWLab as a browsable portfolio with one detail page per project, preferring GitHub content while allowing OSHWLab to fill gaps.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Hardware project listing
 
-The site SHALL provide a listing at `/hardware/` showing every registered PCB project with its thumbnail, project name and tagline.
+The site SHALL provide a listing at `/hardware/` showing every registered PCB project with its thumbnail, project name and summary.
 
 #### Scenario: User opens the hardware listing
 - **WHEN** a user navigates to `/hardware/`
-- **THEN** the page displays one card for each registered project, with thumbnail, project name and tagline
+- **THEN** the page displays one card for each registered project, with thumbnail, project name and summary
 
 #### Scenario: Project added to the data source
-- **WHEN** a project entry is added with name and at least one source URL
+- **WHEN** a project entry is added with project_name and at least one source URL
 - **THEN** the next site build adds a card for that project to `/hardware/`
 
 ### Requirement: Per-project detail route
 
-Each registered project SHALL have a detail page at `/hardware/{project_id}` derived from its source URLs, showing its name, tagline and documentation content.
+Each registered project SHALL have a detail page at `/hardware/{project_id}` derived from its source URLs, showing its project_name, summary and description.
 
 #### Scenario: User opens a known project
 - **WHEN** a user navigates to `/hardware/Miniata`
-- **THEN** the page displays the Miniata project name, tagline and documentation content
+- **THEN** the page displays the Miniata project_name, summary and description
 
 #### Scenario: User opens an unknown project
 - **WHEN** a user navigates to `/hardware/{project_id}` for an unregistered id
@@ -32,22 +32,22 @@ Each registered project SHALL have a detail page at `/hardware/{project_id}` der
 
 ### Requirement: Derived project fields
 
-The site SHALL derive a project's id, tagline and thumbnail from its source URLs, with explicit entry values taking precedence over every derived value. GitHub values take precedence over OSHWLab values, except that the GitHub README H1 is the final tagline fallback.
+The site SHALL derive a project's id, summary and thumbnail from its source URLs, with explicit entry values taking precedence over every derived value. GitHub values take precedence over OSHWLab values, except that the GitHub README H1 is the final summary fallback.
 
 #### Scenario: Minimal GitHub entry
-- **WHEN** an entry supplies only name and a GitHub link
-- **THEN** the project id is the repository name, the tagline is the GitHub description, and the thumbnail is the first GitHub README image
+- **WHEN** an entry supplies only project_name and a GitHub link
+- **THEN** the project_id is the repository name, the summary is the GitHub description, and the thumbnail is the first GitHub README image
 
-#### Scenario: Tagline fallback order
+#### Scenario: Summary fallback order
 - **WHEN** a project has no GitHub description
-- **THEN** the tagline is taken from OSHWLab `introduction` when present, and from the GitHub README H1 only when neither a description nor an OSHWLab summary exists
+- **THEN** the summary is taken from OSHWLab `introduction` when present, and from the GitHub README H1 only when neither a description nor an OSHWLab summary exists
 
 #### Scenario: OSHWLab-only entry
-- **WHEN** an entry supplies name and an OSHWLab URL with no GitHub link
-- **THEN** the project id is taken from an explicit override, and the tagline and thumbnail come from OSHWLab
+- **WHEN** an entry supplies project_name and an OSHWLab URL with no GitHub link
+- **THEN** the project_id is taken from an explicit override, and the summary and thumbnail come from OSHWLab
 
 #### Scenario: Explicit overrides
-- **WHEN** an entry supplies projectId, tagline or thumbnail values
+- **WHEN** an entry supplies project_id, summary or thumbnail values
 - **THEN** each supplied value is used instead of any derived value
 
 ### Requirement: Documentation content source
@@ -178,6 +178,82 @@ A build SHALL fail only when no usable documentation content is available from e
 - **WHEN** neither GitHub nor OSHWLab yields documentation content
 - **THEN** the build fails with an error naming the project and both attempted sources
 
+### Requirement: Hardware project search
+
+The `/hardware/` listing SHALL provide a text search matching project_name, summary and project_id case-insensitively, and SHALL display all projects when the query is empty.
+
+#### Scenario: User searches for a project
+- **WHEN** a user types a query in the hardware search input
+- **THEN** only projects whose project_name, summary or project_id contains the query are visible
+
+#### Scenario: No matches
+- **WHEN** no project matches the query
+- **THEN** the page shows a message stating that no projects match
+
+#### Scenario: Query cleared
+- **WHEN** a user clears the search input
+- **THEN** all projects are visible again
+
+### Requirement: Hardware project sorting
+
+The `/hardware/` listing SHALL sort by creation date descending by default and SHALL offer a last-updated descending option. Projects without the selected date SHALL sort last, with project_name A-Z breaking ties.
+
+#### Scenario: Default sort
+- **WHEN** a user opens `/hardware/` with no sort choice
+- **THEN** projects with creation dates appear newest first and date-less projects appear last
+
+#### Scenario: Last-updated sort
+- **WHEN** a user selects the last-updated option
+- **THEN** projects with update dates appear newest first and date-less projects appear last
+
+#### Scenario: Search and sort combined
+- **WHEN** a user searches and then changes the sort option
+- **THEN** the matching projects reorder according to the selected sort
+
+### Requirement: Card thumbnail aspect ratio
+
+Project cards SHALL display thumbnails at a 3:2 aspect ratio in both `/hardware/` and the homepage Popular Hardware grid.
+
+#### Scenario: Thumbnail visible
+- **WHEN** a project card renders with a thumbnail at any viewport width
+- **THEN** the thumbnail area is 3:2 and the image covers it without distortion
+
+#### Scenario: Thumbnail missing
+- **WHEN** a project card renders without a thumbnail
+- **THEN** the fallback text is shown inside a 3:2 area
+
+### Requirement: Description image gallery
+
+The site SHALL group runs of three or more consecutive images in a project description into a responsive gallery with a lightbox, leaving pairs and single images inline.
+
+#### Scenario: Three or more consecutive images
+- **WHEN** a description contains three or more consecutive image paragraphs
+- **THEN** those images are displayed together in a two-column grid on small screens and a three-column grid from md up
+
+#### Scenario: Two consecutive images
+- **WHEN** a description contains exactly two consecutive image paragraphs
+- **THEN** they remain normal inline images rather than a gallery
+
+#### Scenario: Lightbox
+- **WHEN** a user clicks a gallery image
+- **THEN** a dialog opens with the larger image and can be closed with Escape or a close control
+
+### Requirement: Hardware project vocabulary
+
+The hardware pages SHALL label the short project text as Summary and the document body as Description, and project routes SHALL use project_id values.
+
+#### Scenario: Project card
+- **WHEN** a user views a hardware project card
+- **THEN** it shows the project_name and its Summary
+
+#### Scenario: Project detail page
+- **WHEN** a user views a project detail page
+- **THEN** the page shows the Summary and a Description section containing the rendered document
+
+#### Scenario: Project URL
+- **WHEN** a user opens a project at `/hardware/{project_id}`
+- **THEN** the route uses the project_id value and displays that project
+
 ### Requirement: Hardware navigation entry
 
 The navigation bar SHALL include a **PCBs** link to `/hardware/` on both desktop and mobile layouts.
@@ -192,4 +268,4 @@ The homepage SHALL include a "Popular Hardware" section styled like the Featured
 
 #### Scenario: User browses hardware from the homepage
 - **WHEN** a user scrolls to the Popular Hardware section on `/`
-- **THEN** project cards with thumbnails, names and taglines are shown, each linking to its `/hardware/{project_id}` page
+- **THEN** project cards with thumbnails, project names and summaries are shown, each linking to its `/hardware/{project_id}` page

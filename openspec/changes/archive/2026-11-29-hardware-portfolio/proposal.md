@@ -13,6 +13,10 @@ The site has landing pages for 3D-printable models and a blog, but no place to p
 - Rewrite relative links to the source that supplied the content: GitHub blob URLs for README content, OSHWLab project URLs for OSHWLab content.
 - Add a **PCBs** link to the desktop and mobile navbar.
 - Add a "Popular Hardware" section to the homepage, styled like the existing Featured Models grid, with cards linking to the project detail pages.
+- Add client-side search and sort controls to `/hardware/`: search across `project_name`, `summary` and `project_id`; default sort by creation date newest-first with a last-updated option. All projects remain in static HTML, with no pagination and no new dependencies.
+- Render project card thumbnails at a 3:2 aspect ratio in both `/hardware/` and the homepage Popular Hardware grid.
+- Group runs of three or more consecutive images in a project description into a responsive gallery with a lightbox; leave pairs and single images inline.
+- Use `project_name`, `project_id`, `summary` and `description` as the single vocabulary in data, code, routes and UI labels.
 - Introduce a deliberate exception to the site's static-first convention: Mermaid diagrams are rendered by a bundled client script. LaTeX is still rendered to static HTML at build time.
 - Optionally accept an `oshwlab` URL and scrape the public page at build time for creation time, publish/update time, license, summary, thumbnail and document content. Both markdown and HTML content are supported. Reproduction cost is not displayed.
 - Commit an OSHWLab snapshot per registered project and add `npm run refresh:hardware` to update it. The snapshot is the last-resort fallback when the live OSHWLab page is unreachable or unparseable; GitHub content is not snapshotted.

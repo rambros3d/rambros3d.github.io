@@ -1,10 +1,10 @@
 interface HardwareProjectBase {
   /** Display name of the project. */
-  name: string;
+  project_name: string;
   /** Overrides the derived route id. Required when no GitHub link is given. */
-  projectId?: string;
+  project_id?: string;
   /** Overrides the GitHub description, README heading and OSHWLab summary. */
-  tagline?: string;
+  summary?: string;
   /** Overrides the GitHub README image and OSHWLab thumbnail. */
   thumbnail?: string;
 }
@@ -15,18 +15,18 @@ interface HardwareProjectBase {
  */
 export type HardwareProjectEntry = HardwareProjectBase & (
   | { link: string; oshwlab?: string }
-  | { link?: undefined; oshwlab: string; projectId: string }
+  | { link?: undefined; oshwlab: string; project_id: string }
 );
 
 /** Single source of truth for the hardware portfolio. */
 export const hardwareProjects: HardwareProjectEntry[] = [
   {
     link: 'https://github.com/rambros3d/FishyServo/blob/main/README.md',
-    name: 'FishyServo',
+    project_name: 'FishyServo',
   },
   {
     link: 'https://github.com/rambros3d/Miniata/blob/main/README.md',
-    name: 'Miniata',
+    project_name: 'Miniata',
     oshwlab: 'https://oshwlab.com/shreeramlive/project_argqnhvk',
   },
 ];

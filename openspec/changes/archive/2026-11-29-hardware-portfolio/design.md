@@ -79,6 +79,22 @@ A `ProjectCard.astro` component renders thumbnail, name and tagline for both `/h
 
 `Navbar.astro` gains a PCBs link in its desktop and mobile variants, pointing at `/hardware/`. Its existing `docsLink` prop is unchanged.
 
+### Listing controls
+
+The `/hardware/` index renders every resolved project as static card markup. A page-scoped inline script adds a text input and a sort select as progressive enhancement: search matches name, tagline and projectId case-insensitively; sort options are Created (newest first, default) and Updated (newest first). Projects without the selected date sort last, and ties fall back to name A-Z. There is no pagination: all projects stay in the DOM and are visible without JavaScript. No new dependencies are required.
+
+### Description gallery
+
+A local rehype transform groups runs of three or more consecutive image-only paragraphs in the rendered description into a `<div class="hardware-gallery">` of figures. Runs of two or fewer images remain unchanged. The grid uses two columns on small screens and three from `md` up. Clicking a gallery image opens a native `<dialog>` lightbox showing the larger image; a small page-scoped script handles open, close and Escape. The transform runs after URL rewriting and sanitization so rewritten sources are kept. Card thumbnails and single images are unaffected.
+
+### Nomenclature
+
+The data file, TypeScript interfaces, resolver, card props, both hardware pages, homepage section, snapshot helper and dynamic route file use `project_name`, `project_id`, `summary` and `description`. The route file becomes `[project_id].astro`; URLs stay `/hardware/<value>` because the parameter value is unchanged. Visible text uses "Summary" for the short project text and "Description" for the document body. Derivation rules and precedence are unchanged; this is a rename only.
+
+### Card thumbnails
+
+`ProjectCard.astro` uses `aspect-[3/2]` with `object-cover` instead of the current fixed `h-40`, so `/hardware/` and the homepage Popular Hardware cards keep a 3:2 ratio at every breakpoint, including the no-image fallback.
+
 ## Risks / Trade-offs
 
 - [GitHub unavailable during build] → try OSHWLab content when configured; fail only when no content source works, naming both attempted sources.
