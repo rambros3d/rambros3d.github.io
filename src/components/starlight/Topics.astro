@@ -12,7 +12,7 @@ const iconMap: Record<string, string> = {
   {
     topics.map((topic) => {
       const { class: className, ...attrs } = topic.attrs || {}
-      const iconClass = iconMap[topic.icon] || ''
+      const iconClass = iconMap[topic.icon ?? ''] || ''
 
       return (
         <li>

@@ -1,63 +1,36 @@
-# Astro Starter Kit: Blog
+# RamBros 3D website
 
-```sh
-npm create astro@latest -- --template blog
-```
+Static site for RamBros 3D open-source 3D printable scale models. Built with Astro 6, Starlight, Tailwind CSS 4, and DaisyUI 5. Deployed to GitHub Pages at `rambros3d.com`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Requirements
 
-Features:
+- Node.js 22.12 or newer.
+- Git submodules initialized for `public/rambros`.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Commands
 
-## 🚀 Project Structure
+| Command | Action |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `git submodule update --init --recursive` | Fetch the `public/rambros` assets |
+| `npm run dev` | Start dev server on `localhost:4321` |
+| `npm run build` | Build to `dist/` |
+| `npm run check` | Run `astro check` type diagnostics |
+| `npm run preview` | Preview the built site |
+| `./run.sh` | Initialize submodules and start dev server on port 8686 |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+| Path | Contents |
+| --- | --- |
+| `src/pages/` | Landing pages, blog routes, RSS feed |
+| `src/content/docs/` | Starlight documentation: home, railway, trucks |
+| `src/content/blog/` | Blog posts; do not edit post content |
+| `src/components/` | Astro components, including Starlight overrides |
+| `src/layouts/` | `LandingLayout.astro`, `BlogPost.astro` |
+| `src/styles/` | Global, blog, Starlight, and theme styles |
+| `public/` | Static images, logos, theme scripts, CNAME |
+| `themes/` | DaisyUI theme sources |
+| `openspec/` | Specifications and change archive |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+See `AGENTS.md` for conventions and the engineering tone policy.

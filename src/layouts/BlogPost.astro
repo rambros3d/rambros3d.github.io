@@ -8,7 +8,7 @@ import Navbar from '../components/Navbar.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
 ---
 
 <html lang="en">
@@ -35,6 +35,11 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 						)}
 					</p>
 				</div>
+				{tags && tags.length > 0 && (
+					<div class="post-tags">
+						{tags.map((tag) => <span class="post-tag">{tag}</span>)}
+					</div>
+				)}
 				<div class="prose">
 					<slot />
 				</div>

@@ -6,15 +6,15 @@ DaisyUI theme files — single source of truth for all site colors.
 
 | File | Theme name | `data-theme` | Use |
 |---|---|---|---|
-| `dark.css` | `"dark"` | `data-theme="dark"` | Dark mode (default) |
-| `light.css` | `"light"` | `data-theme="light"` | Light mode |
+| `dark.css` | `"rambros-dark"` | `data-theme="rambros-dark"` | Dark mode (default) |
+| `light.css` | `"rambros-light"` | `data-theme="rambros-light"` | Light mode |
 
 ## How it works
 
 1. **Main site** (`global.css`) imports both themes. DaisyUI reads `data-theme` on `<html>` to apply colors.
 2. **Starlight** (`starlight.css`) imports both themes and maps `--color-*` to `--sl-*` variables.
-3. **Blog** (`blog.css`) uses `html.dark` / `html.light` classes (toggled by `theme.js`) for its own color tokens, plus DaisyUI variable overrides.
-4. **Theme toggle** (`public/theme.js`) cycles through `system` → `dark` → `light`, setting `data-theme` and `html.dark`/`html.light` classes.
+3. **Blog** (`blog.css`) uses `html.rambros-dark` / `html.rambros-light` classes (toggled by `theme.js`) for its own color tokens, plus DaisyUI variable overrides.
+4. **Theme toggle** (`public/theme.js`) cycles through `system` -> `rambros-dark` -> `rambros-light`, setting `data-theme` and `html.rambros-dark`/`html.rambros-light` classes.
 
 ## Color variables
 

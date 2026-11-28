@@ -1,7 +1,8 @@
 # project30k-showcase Specification
 
 ## Purpose
-TBD - created by archiving change add-project30k-page. Update Purpose after archive.
+
+Provide a standalone showcase for Project 30k at `/project30k/`, a 45 cm (1/4 scale) humanoid robot with 36 motorized joints that uses DUMMY13 exterior geometry with custom internal mechatronics. The page presents specifications, subsystem renders, and design lineage, and links to the model from the homepage Featured Models grid.
 ## Requirements
 ### Requirement: Standalone Project 30k Showcase Page
 The website SHALL provide a standalone project showcase page at route `/project30k/` built using `LandingLayout.astro`.

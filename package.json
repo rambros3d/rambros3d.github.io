@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
@@ -19,13 +20,28 @@
     "@fontsource/belanosima": "^5.2.7",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^6.4.7",
+    "hast-util-sanitize": "^5.0.2",
+    "katex": "^0.19.1",
     "lucide": "^1.18.0",
+    "mermaid": "^12.4.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-parse": "^9.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
     "sharp": "^0.34.3",
     "starlight-sidebar-topics": "^0.8.0",
-    "tailwindcss": "^4.3.1"
+    "tailwindcss": "^4.3.1",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
-    "daisyui": "^5.5.23"
+    "@astrojs/check": "^0.9.12",
+    "daisyui": "^5.5.23",
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "vite": "^7"

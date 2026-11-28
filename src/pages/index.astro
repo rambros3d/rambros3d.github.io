@@ -1,5 +1,9 @@
 ---
+import ProjectCard from '../components/ProjectCard.astro';
 import LandingLayout from '../layouts/LandingLayout.astro';
+import { loadHardwareProjects } from '../lib/hardware.ts';
+
+const projects = await loadHardwareProjects();
 ---
 
 <LandingLayout title="RamBros 3D - 3D Printable Scale Models" description="Dragon R1 RC car, X470 hydraulic excavator, model railway, and open source 3D printable scale models by RamBros." docsLink="/home/">
@@ -56,7 +60,7 @@ import LandingLayout from '../layouts/LandingLayout.astro';
 					<p class="text-xs text-base-content/60 truncate">3D printed hydraulics</p>
 				</div>
 			</a>
-			<a href="https://makerworld.com/en/models/410845" target="_blank" rel="noopener" class="group flex flex-col bg-base-200 rounded-2xl p-4 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 border border-base-content/5">
+			<a href="/dragonr1/" class="group flex flex-col bg-base-200 rounded-2xl p-4 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 border border-base-content/5">
 				<div class="w-full h-40 rounded-xl overflow-hidden bg-base-300/40 mb-3 flex items-center justify-center">
 					<img src="/images/dragonr1/dragon-r1-thumb.png" alt="Dragon R1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
 				</div>
@@ -74,6 +78,25 @@ import LandingLayout from '../layouts/LandingLayout.astro';
 					<p class="text-xs text-base-content/60 truncate">36 DOF humanoid robot</p>
 				</div>
 			</a>
+		</div>
+	</div>
+</section>
+
+<section class="py-16 px-4">
+	<div class="max-w-5xl mx-auto">
+		<div class="text-center mb-10">
+			<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Hardware</p>
+			<h2 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">Popular Hardware</h2>
+		</div>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+			{projects.map((project) => (
+				<ProjectCard
+					href={`/hardware/${project.projectId}`}
+					name={project.name}
+					tagline={project.tagline}
+					thumbnail={project.thumbnail}
+				/>
+			))}
 		</div>
 	</div>
 </section>

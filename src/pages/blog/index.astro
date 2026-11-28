@@ -33,6 +33,11 @@ const posts = (await getCollection('blog')).sort(
 										<FormattedDate date={post.data.pubDate} />
 									</p>
 								</div>
+								{post.data.tags && post.data.tags.length > 0 && (
+									<div class="post-tags">
+										{post.data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
+									</div>
+								)}
 							</a>
 						</li>
 					))}

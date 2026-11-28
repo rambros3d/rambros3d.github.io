@@ -2,71 +2,94 @@
 
 ## Project Overview
 
-This is the RamBros 3D website — a static site for open-source 3D printable scale models. It contains webpages, documentation, and a blog.
+RamBros 3D is a static website for open-source 3D printable scale models. It contains landing pages, a blog, and Starlight documentation.
 
-**Tech Stack:** Astro, Tailwind CSS, DaisyUI, MDX, Starlight (for docs).
+Tech stack: Astro 6, Tailwind CSS 4, DaisyUI 5, MDX, Starlight 0.40, starlight-sidebar-topics.
+
+## Engineering Tone
+
+Use an objective, concise, technical tone in all UI text, documentation, tables, and diagrams.
+
+- Do not use promotional superlatives or buzzwords, including: ultra-compact, high-performance, versatile, smart, blazing, revolutionary, seamless, effortless, cutting-edge, game-changing.
+- State part numbers, measured parameters, electrical ratings, clock frequencies, tolerances, and operational facts directly.
+- Use functional labels (Microcontroller, Motor Driver Stage, Position Sensing Interface, Host Bus Topology, Form Factor) instead of marketing banners.
+- Do not use emojis in UI text, code, documentation, tables, logs, or commit messages. Use plain technical labels.
 
 ## Fonts
 
-Loaded from `api.fonts.coollabs.io`.
+| Font | Use | Loaded by |
+| --- | --- | --- |
+| Belanosima | Headings | `LandingLayout.astro`, `BaseHead.astro`, Starlight |
+| Inter | Body text | `LandingLayout.astro`, `BaseHead.astro` |
+| Exo 2 | Hero tagline | `LandingLayout.astro`, `BaseHead.astro` |
+| Changa | UI labels | `LandingLayout.astro`, `BaseHead.astro` |
+| Martian Mono | Code | `LandingLayout.astro`, `BaseHead.astro` |
+| Atkinson | Local font exposed as `--font-atkinson` | `BaseHead.astro`, `astro.config.mjs` |
 
-| Font | Use |
-|------|-----|
-| Belanosima | Titles/headings |
-| Inter | Body text (default) |
-| Exo 2 | Hero tagline |
-| Changa | UI labels |
-| Martian Mono | Code blocks |
+Fonts other than Atkinson are requested from `api.fonts.coollabs.io`. Atkinson is bundled from `src/assets/fonts/`. The `@fontsource/belanosima` dependency is installed but not imported.
 
-## Build & Commands
+## Build and Commands
 
 | Command | Action |
-|---|---|
+| --- | --- |
 | `npm install` | Install dependencies |
-| `npm run dev` | Start dev server at `localhost:4321` |
-| `npm run build` | Build production site to `./dist/` |
-| `npm run preview` | Preview the build locally |
-| `run.sh` | Git submodule update + dev server on port 8686 |
+| `npm run dev` | Start dev server on `localhost:4321` |
+| `npm run build` | Build to `./dist/` |
+| `npm run check` | Run `astro check` type diagnostics |
+| `npm run preview` | Preview the built site |
+| `run.sh` | Initialize submodules, then start dev server on port 8686 |
 
 ## Project Structure
 
 ```
 src/
-  assets/          — fonts, images
-  components/      — Astro components (Header, Footer, Navbar, etc.)
+  assets/            Fonts and blog images
+  components/        Astro components (Navbar, Footer, Gallery, starlight/)
   content/
-    blog/          — Markdown/MDX blog posts
+    blog/            Blog posts (frozen; do not edit)
     docs/
-      railway/     — Dragon Railway documentation
-      trucks/      — Dragon Trucks documentation
-  layouts/         — BlogPost, LandingLayout
-  pages/           — Astro page routes
-public/            — static assets (favicon, logos)
-themes/            — CSS theme files (rambros.css, rambros-light.css)
-dist/              — build output (do not edit)
+      home/          Docs landing page
+      railway/       Dragon Railway documentation
+      trucks/        Dragon Trucks documentation
+  layouts/           LandingLayout.astro, BlogPost.astro
+  pages/             Routes: index, dragonrailway, dragonr1, x470, project30k, blog, rss.xml
+  styles/            global.css, blog.css, starlight.css, themes.css
+  content.config.ts  Blog and docs collection schemas
+public/              Static images, logos, theme scripts, CNAME
+themes/              DaisyUI theme sources: dark.css, light.css
+openspec/            Specifications and archived changes
+dist/                Build output; do not edit
 ```
 
-## Key Conventions
+`public/rambros` is a git submodule registered in `.gitmodules`.
 
-- **Pages** go in `src/pages/` as `.astro` files. File name = route.
-- **Blog posts** go in `src/content/blog/` as `.md` or `.mdx`. Frontmatter requires: `title`, `description`, `pubDate`. Optional: `updatedDate`, `heroImage`.
-- **Docs** go in `src/content/docs/` using MDX (Starlight).
-- **Components** go in `src/components/` as `.astro` files.
-- **Static assets** (images, fonts) go in `public/` or `src/assets/`.
-- **CSS** uses Tailwind v4 + DaisyUI. Global styles in `src/styles/global.css`. Themes in `themes/`.
+## Conventions
+
+- Pages: `.astro` files in `src/pages/`; the filename maps to the route.
+- Docs: MDX in `src/content/docs/`, validated by Starlight `docsSchema`.
+- Components: `.astro` files in `src/components/`.
+- Static assets: `public/` or `src/assets/`.
+- Styling: Tailwind 4 + DaisyUI. Global styles in `src/styles/global.css`; theme sources in `themes/`. Theme names are `rambros-dark` and `rambros-light` (see `public/theme.js`).
+
+## Blog
+
+Do not modify post content in `src/content/blog/`. Blog infrastructure is in scope: `src/pages/blog/`, `src/layouts/BlogPost.astro`, `src/styles/blog.css`, `src/components/BaseHead.astro`, `src/components/FormattedDate.astro`, `src/components/Gallery.astro`, and the `blog` collection in `src/content.config.ts`. The schema declares optional `tags`; render them without changing post files.
 
 ## Design Principles
 
-- **Lightweight builds**: HTML/CSS preferred. Minimize JavaScript. The site should be static-first.
-- **No unnecessary JS**: Avoid adding JS dependencies unless absolutely required. Astro handles what little interactivity is needed.
+- Static-first: prefer HTML and CSS; minimize JavaScript.
+- Do not add JavaScript dependencies unless required.
+- Exception: hardware project detail pages (`/hardware/{projectId}`) bundle a page-scoped Mermaid client script to render documentation diagrams. Math and all other content remain static HTML generated at build time. The script is loaded only on those detail pages, not site-wide.
+- Hardware source policy: the GitHub README is the first documentation source; OSHWLab page content is used only when GitHub content is unavailable. Overlapping values follow explicit entry value, then GitHub-derived value, then OSHWLab-derived value, except that the GitHub README H1 is the final tagline fallback.
 
-## Adding New Content
+## Adding Content
 
-- **Blog post:** Create a `.md`/`.mdx` file in `src/content/blog/` with proper frontmatter.
-- **Doc page:** Create a `.mdx` file in `src/content/docs/railway/` or `src/content/docs/trucks/` following Starlight conventions.
-- **New page:** Add a `.astro` file in `src/pages/`.
+- Doc page: create an `.mdx` file in `src/content/docs/railway/` or `src/content/docs/trucks/` following Starlight conventions.
+- New page: create an `.astro` file in `src/pages/`.
+- Blog post: out of scope; do not edit post content.
 
 ## Site Config
 
-- Site URL is set in `astro.config.mjs` (currently `https://example.com` — update before deploy).
-- Site title/description in `src/consts.ts`.
+- `astro.config.mjs`: `site: 'https://rambros3d.com'`, Starlight title `RamBros Docs`, sidebar topics from `starlight-sidebar-topics`.
+- `public/CNAME`: `rambros3d.com`.
+- Site title and description: `src/consts.ts`.

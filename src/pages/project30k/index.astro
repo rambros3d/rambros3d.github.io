@@ -20,11 +20,11 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 			Project 30k
 		</h1>
 		<p class="text-xl text-base-content/75 mb-6 max-w-2xl mx-auto leading-relaxed">
-			What if DUMMY13 wasn’t just a posable desk figure, but an actual moving robot? Standing <strong>45cm tall</strong> with <strong>36 motorized joints</strong>, Project 30k packs miniature motors, custom gearboxes, and driver boards right inside the armor.
+			Project 30k is a <strong>45 cm tall</strong> (1/4 scale) humanoid with <strong>36 motorized joints</strong>. Micro motors, custom reduction gearing, and driver boards are mounted inside the DUMMY13 exterior shell.
 		</p>
 		<div class="flex flex-wrap justify-center gap-3 text-sm text-base-content/60">
 			<span class="badge badge-outline">1/4 Scale (45 cm)</span>
-			<span class="badge badge-outline">36 Motorized Joints</span>
+			<span class="badge badge-outline">36 DOF</span>
 			<span class="badge badge-outline">DUMMY13 Form</span>
 			<span class="badge badge-outline">Fully 3D Printed</span>
 		</div>
@@ -35,12 +35,12 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 <section class="py-16 px-4 bg-base-200/40">
 	<div class="max-w-4xl mx-auto">
 		<div class="text-center mb-12">
-			<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">The Idea</p>
+			<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Design Basis</p>
 			<h2 class="text-3xl md:text-4xl font-bold mb-6" style="font-family: 'Belanosima', sans-serif;">
-				Bringing DUMMY13 to Life
+				DUMMY13 Geometry at 1/4 Scale
 			</h2>
 			<p class="text-base-content/75 leading-relaxed max-w-2xl mx-auto mb-10">
-				Like many makers, we loved printing and posing DUMMY13. But we kept wondering: what would it take to make it move on its own? To fit real motors, gearboxes, and electronics inside without losing the iconic look, we scaled it up to 45cm (1/4 scale).
+				DUMMY13 is an articulated figure intended for static posing. Project 30k scales the exterior geometry to 45 cm to fit motors, reduction gearing, and control electronics. The external shell interface is retained.
 			</p>
 
 			<!-- Front and Rear View in The Idea Section -->
@@ -75,12 +75,13 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 			</div>
 			<div class="bg-base-200 rounded-xl p-5 text-center">
 				<div class="text-3xl font-bold text-primary mb-1" style="font-family: 'Belanosima', sans-serif;">36</div>
-				<div class="text-sm text-base-content/60">Motorized Joints</div>
+				<div class="text-sm text-base-content/60">Motorized DOF</div>
 			</div>
 			<div class="bg-base-200 rounded-xl p-5 text-center">
 				<div class="text-3xl font-bold text-primary mb-1" style="font-family: 'Belanosima', sans-serif;">Built-In</div>
 				<div class="text-sm text-base-content/60">Limb Driver PCBs</div>
 			</div>
+		</div>
 	</div>
 </section>
 
@@ -209,7 +210,7 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 				Built to Stand, Balance, and Walk
 			</h2>
 			<p class="text-base-content/65 max-w-2xl mx-auto">
-				Two legs carry the entire weight of the robot. We focused on strong joints, smart weight distribution, and clean wiring.
+				Two legs carry the robot's full weight. The design uses reduction-geared joints, distributed mass, and routed cabling.
 			</p>
 		</div>
 
@@ -238,13 +239,13 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 
 			<div class="text-center bg-base-200 rounded-2xl p-6 border border-base-content/5">
 				<img
-					src="/images/project30k/Legs Rear.png"
-					alt="Project 30k Legs Rear View"
+					src="/images/project30k/Leg Front.png"
+					alt="Project 30k single leg, front view"
 					class="w-48 mx-auto mb-4 drop-shadow-md hover:scale-105 transition-transform duration-300"
 					loading="lazy"
 				/>
-				<h4 class="font-bold text-lg mb-1" style="font-family: 'Belanosima', sans-serif;">Rear Gear Teeth</h4>
-				<p class="text-sm text-base-content/60">Knee gear racks and ankle linkage rods for firm footing.</p>
+				<h4 class="font-bold text-lg mb-1" style="font-family: 'Belanosima', sans-serif;">Leg Assembly</h4>
+				<p class="text-sm text-base-content/60">Single-leg front view showing the knee actuator, hip gear, and foot linkage.</p>
 			</div>
 		</div>
 
@@ -264,8 +265,29 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 					Driver Boards Inside the Limbs
 				</h4>
 				<p class="text-base-content/75 text-sm leading-relaxed">
-					Instead of running a bulky bundle of wires from the torso down to each foot, custom driver boards sit directly inside channels in the thighs and shins. It keeps things tidy and prevents broken wires when joints bend.
+					Driver boards are mounted in channels in the thighs and shins. This reduces the wiring harness between torso and feet and keeps conductors out of the bending joints.
 				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Design Lineage -->
+<section class="py-20 px-4 bg-base-200/40">
+	<div class="max-w-4xl mx-auto">
+		<div class="text-center mb-12">
+			<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Design Lineage</p>
+			<h2 class="text-3xl md:text-4xl font-bold mb-4" style="font-family: 'Belanosima', sans-serif;">
+				DUMMY13 shell, RamBros mechatronics
+			</h2>
+		</div>
+		<div class="bg-base-200 rounded-2xl p-8 md:p-10 border border-base-content/5">
+			<p class="text-base-content/75 leading-relaxed mb-6">
+				The exterior armor geometry is derived from DUMMY13, an open-source 3D printable articulated figure designed by Soozafone (Lucky 13 Toys) and published under CC BY 4.0. Project 30k retains the DUMMY13 shell interface; the internal structure, reduction gearing, motors, and driver PCBs are designed by RamBros.
+			</p>
+			<div class="flex flex-wrap gap-3">
+				<a href="https://www.printables.com/model/981111-dummy-13-version-10" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DUMMY13 on Printables</a>
+				<a href="https://www.lucky13toys.com/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Lucky 13 Toys</a>
 			</div>
 		</div>
 	</div>
