@@ -18,6 +18,8 @@ jobs:
         with:
           submodules: true
       - uses: withastro/action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.HARDWARE_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build

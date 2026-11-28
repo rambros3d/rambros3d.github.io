@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "refresh:hardware": "node scripts/refresh-hardware.mjs",
     "astro": "astro"
   },
   "dependencies": {

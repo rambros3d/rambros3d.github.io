@@ -1,0 +1,35 @@
+---
+import ProjectCard from '../../components/ProjectCard.astro';
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import { loadHardwareProjects } from '../../lib/hardware.ts';
+
+const projects = await loadHardwareProjects();
+---
+
+<LandingLayout
+	title="PCBs | RamBros 3D"
+	description="Open-source PCB projects with schematics, fabrication files and hardware documentation."
+	docsLink="/home/"
+>
+	<section class="py-16 px-4">
+		<div class="max-w-5xl mx-auto">
+			<div class="text-center mb-10">
+				<p class="text-primary font-semibold tracking-wide uppercase text-sm mb-2">Hardware</p>
+				<h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">PCB Projects</h1>
+				<p class="text-base-content/60 mt-3 max-w-2xl mx-auto">
+					Design files, pinouts and assembly notes for the RamBros open-source PCB projects.
+				</p>
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+				{projects.map((project) => (
+					<ProjectCard
+						href={`/hardware/${project.projectId}`}
+						name={project.name}
+						tagline={project.tagline}
+						thumbnail={project.thumbnail}
+					/>
+				))}
+			</div>
+		</div>
+	</section>
+</LandingLayout>
