@@ -150,17 +150,37 @@ const { project } = Astro.props;
 <script>
   import mermaid from 'mermaid';
 
-  mermaid.initialize({ startOnLoad: false });
-  const diagrams = document.querySelectorAll<HTMLElement>('pre.mermaid');
-  if (diagrams.length > 0) {
-    void mermaid.run({ nodes: diagrams });
+  const diagrams = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid'));
+  const sources = new Map(diagrams.map((node) => [node, node.textContent ?? '']));
+
+  function renderDiagrams(): void {
+    const theme = document.documentElement.dataset.theme === 'rambros-dark' ? 'dark' : 'default';
+    pendingRender = pendingRender
+      .catch(() => undefined)
+      .then(async () => {
+        mermaid.initialize({ startOnLoad: false, theme });
+        for (const node of diagrams) {
+          node.removeAttribute('data-processed');
+          node.textContent = sources.get(node) ?? '';
+        }
+        if (diagrams.length > 0) {
+          await mermaid.run({ nodes: diagrams });
+        }
+      });
   }
+
+  let pendingRender: Promise<void> = Promise.resolve();
+  renderDiagrams();
+  new MutationObserver(() => renderDiagrams()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 
   const lightbox = document.getElementById('hardware-lightbox') as HTMLDialogElement | null;
   const lightboxImage = document.getElementById('hardware-lightbox-image') as HTMLImageElement | null;
   const closeButton = document.getElementById('hardware-lightbox-close');
   if (lightbox && lightboxImage && closeButton) {
-    document.querySelectorAll<HTMLImageElement>('.hardware-gallery img').forEach((image) => {
+    document.querySelectorAll<HTMLImageElement>('.hardware-readme img').forEach((image) => {
       image.tabIndex = 0;
       const open = () => {
         lightboxImage.src = image.src;

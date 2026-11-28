@@ -80,11 +80,23 @@ Inline and display mathematical notation in rendered documentation SHALL be disp
 
 ### Requirement: Mermaid diagram rendering
 
-Fenced Mermaid blocks in rendered documentation SHALL be displayed as rendered diagrams on the detail page.
+Fenced Mermaid blocks in rendered documentation SHALL be displayed as rendered diagrams on the detail page, using colors appropriate to the active site theme.
 
 #### Scenario: User views an architecture diagram
 - **WHEN** a user opens `/hardware/FishyServo` and scrolls to a Mermaid architecture block
 - **THEN** a rendered flowchart diagram is displayed instead of raw Mermaid source text
+
+#### Scenario: Dark theme
+- **WHEN** the active site theme is `rambros-dark`
+- **THEN** diagrams are rendered with Mermaid's dark theme colors
+
+#### Scenario: Light theme
+- **WHEN** the active site theme is `rambros-light`
+- **THEN** diagrams are rendered with Mermaid's default light theme colors
+
+#### Scenario: Theme changed after render
+- **WHEN** a user switches the site theme or the system preference changes
+- **THEN** rendered diagrams are redrawn with the new theme without reloading the page
 
 ### Requirement: Relative link resolution
 
@@ -204,15 +216,15 @@ The `/hardware/` listing SHALL provide a text search matching project_name, summ
 
 ### Requirement: Hardware project sorting
 
-The `/hardware/` listing SHALL sort by creation date descending by default and SHALL offer a last-updated descending option. Projects without the selected date SHALL sort last, with project_name A-Z breaking ties.
+The `/hardware/` listing SHALL sort by last-updated date descending by default and SHALL offer a creation-date descending option. Projects without the selected date SHALL sort last, with project_name A-Z breaking ties.
 
 #### Scenario: Default sort
 - **WHEN** a user opens `/hardware/` with no sort choice
-- **THEN** projects with creation dates appear newest first and date-less projects appear last
-
-#### Scenario: Last-updated sort
-- **WHEN** a user selects the last-updated option
 - **THEN** projects with update dates appear newest first and date-less projects appear last
+
+#### Scenario: Created-date sort
+- **WHEN** a user selects the created option
+- **THEN** projects with creation dates appear newest first and date-less projects appear last
 
 #### Scenario: Search and sort combined
 - **WHEN** a user searches and then changes the sort option
@@ -232,7 +244,7 @@ Project cards SHALL display thumbnails at a 3:2 aspect ratio in both `/hardware/
 
 ### Requirement: Description image gallery
 
-The site SHALL group runs of three or more consecutive images in a project description into a responsive gallery with a lightbox, leaving pairs and single images inline.
+The site SHALL group runs of three or more consecutive images in a project description into a responsive gallery. Every image in a project description SHALL open a lightbox showing the larger image.
 
 #### Scenario: Three or more consecutive images
 - **WHEN** a description contains three or more consecutive image paragraphs
@@ -240,10 +252,14 @@ The site SHALL group runs of three or more consecutive images in a project descr
 
 #### Scenario: Two consecutive images
 - **WHEN** a description contains exactly two consecutive image paragraphs
-- **THEN** they remain normal inline images rather than a gallery
+- **THEN** they remain normal inline images that open the lightbox when activated
+
+#### Scenario: Single image
+- **WHEN** a description contains a single image
+- **THEN** it remains inline and opens the lightbox when activated
 
 #### Scenario: Lightbox
-- **WHEN** a user clicks a gallery image
+- **WHEN** a user activates any image in the description
 - **THEN** a dialog opens with the larger image and can be closed with Escape or a close control
 
 ### Requirement: Hardware project vocabulary
