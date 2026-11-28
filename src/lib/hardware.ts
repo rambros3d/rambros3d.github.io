@@ -124,6 +124,35 @@ function findBalancedEnd(text: string, start: number): number {
   return -1;
 }
 
+/** Find the opening brace of the innermost object containing an index. */
+function findEnclosingObjectStart(text: string, marker: number): number {
+  const stack: number[] = [];
+  let inString = false;
+  let escaped = false;
+
+  for (let index = 0; index < marker; index += 1) {
+    const char = text[index];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (char === '\\') {
+        escaped = true;
+      } else if (char === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inString = true;
+    } else if (char === '{') {
+      stack.push(index);
+    } else if (char === '}') {
+      stack.pop();
+    }
+  }
+  return stack.length > 0 ? stack[stack.length - 1] : -1;
+}
+
 /** Join the decoded Next.js RSC push chunks into one payload string. */
 function extractRscChunks(html: string): string {
   const chunks: string[] = [];
@@ -147,13 +176,13 @@ function extractRscText(payload: string, ref: string): string {
   if (!/^\d+$/.test(id)) {
     return '';
   }
-  const marker = new RegExp(`(?:^|\\n)${id}:T\\d+,`);
+  const marker = new RegExp(`(?<![0-9])${id}:T[0-9a-f]+,`);
   const match = marker.exec(payload);
   if (!match) {
     return '';
   }
   const rest = payload.slice(match.index + match[0].length);
-  const nextChunk = rest.search(/\n\d+:(?:T\d+,|null|"|\[|\{)/);
+  const nextChunk = rest.search(/(?<![0-9])\d+:(?:T[0-9a-f]+,|null|"|\[|\{)/);
   const text = nextChunk === -1 ? rest : rest.slice(0, nextChunk);
   return text.replace(/\n$/, '');
 }
@@ -183,29 +212,35 @@ export function parseOshwlabPayload(html: string, url: string): OshwlabMetadata 
   }
 
   const payload = extractRscChunks(html);
-  const needle = `"path":${JSON.stringify(path)}`;
-  let searchFrom = 0;
+  const slug = path.split('/').pop() ?? '';
+  let slugMatch: OshwlabMetadata | null = null;
 
-  while (searchFrom < payload.length) {
-    const marker = payload.indexOf(needle, searchFrom);
-    if (marker === -1) {
-      return null;
+  for (const match of payload.matchAll(/"path":"((?:\\.|[^"\\])*)"/g)) {
+    let candidate: string;
+    try {
+      candidate = JSON.parse(`"${match[1]}"`) as string;
+    } catch {
+      continue;
     }
-    const start = payload.lastIndexOf('{', marker);
+    if (candidate !== path && !candidate.endsWith(`/${slug}`)) {
+      continue;
+    }
+
+    const start = findEnclosingObjectStart(payload, match.index);
     const end = findBalancedEnd(payload, start);
-    searchFrom = marker + needle.length;
     if (start === -1 || end === -1) {
       continue;
     }
 
     try {
       const data = JSON.parse(payload.slice(start, end)) as Record<string, unknown>;
-      if (asText(data.path) !== path) {
+      const dataPath = asText(data.path);
+      if (dataPath !== path && !dataPath.endsWith(`/${slug}`)) {
         continue;
       }
       const ref = asText(data.content);
       const content = ref.startsWith('$') ? extractRscText(payload, ref) : asText(data.content);
-      return {
+      const metadata: OshwlabMetadata = {
         introduction: asText(data.introduction),
         createdAt: asText(data.created_at),
         updatedAt: asText(data.oshwhub_publish_at),
@@ -220,11 +255,15 @@ export function parseOshwlabPayload(html: string, url: string): OshwlabMetadata 
         content,
         sourceUrl: url,
       };
+      if (dataPath === path) {
+        return metadata;
+      }
+      slugMatch = metadata;
     } catch {
       // Try the next occurrence of the path.
     }
   }
-  return null;
+  return slugMatch;
 }
 
 /** Non-fatal build-time OSHWLab lookup. */
@@ -250,13 +289,22 @@ export async function fetchOshwlabMetadata(
   }
 }
 
-/** Format a scraped ISO timestamp in the UTC style used by OSHWLab. */
+/** Format an ISO timestamp as a UTC date with an ordinal day, e.g. 26th Jan, 2026. */
 export function formatOshwlabDate(value: string): string {
   const date = new Date(value);
   if (!value || Number.isNaN(date.getTime())) {
     return value || 'Not published';
   }
-  return date.toISOString().slice(0, 19).replace('T', ' ');
+  const day = date.getUTCDate();
+  const lastTwo = day % 100;
+  let suffix = 'th';
+  if (lastTwo < 11 || lastTwo > 13) {
+    if (day % 10 === 1) suffix = 'st';
+    else if (day % 10 === 2) suffix = 'nd';
+    else if (day % 10 === 3) suffix = 'rd';
+  }
+  const month = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+  return `${day}${suffix} ${month}, ${date.getUTCFullYear()}`;
 }
 
 /**
@@ -620,7 +668,8 @@ export async function resolveHardwareProject(
 
   if (!content && oshwlab?.content) {
     const context = oshwlabRewriteContext(oshwlab.sourceUrl);
-    const description = oshwlab.textEditorType === 'html'
+    const isHtml = oshwlab.textEditorType === 'html' || oshwlab.textEditorType === 'richText';
+    const description = isHtml
       ? renderHtml(oshwlab.content, context)
       : renderMarkdown(oshwlab.content, context);
     content = { description, image: '', heading: '', url: oshwlab.sourceUrl };

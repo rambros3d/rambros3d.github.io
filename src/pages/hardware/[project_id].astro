@@ -25,25 +25,37 @@ const { project } = Astro.props;
       <h1 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">{project.project_name}</h1>
       <p class="text-xs uppercase tracking-wide text-base-content/50 mt-4">Summary</p>
       <p class="text-base-content/70 mt-1">{project.summary}</p>
-      {project.oshwlab && (
+      {(project.oshwlab || project.githubUrl) && (
         <dl class="flex flex-wrap gap-x-8 gap-y-3 mt-5 text-sm border-y border-base-content/10 py-4">
+          {project.oshwlab && (
+            <>
+              <div>
+                <dt class="text-xs uppercase tracking-wide text-base-content/50">Created</dt>
+                <dd class="font-mono">{formatOshwlabDate(project.createdAt)}</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wide text-base-content/50">Updated</dt>
+                <dd class="font-mono">{formatOshwlabDate(project.updatedAt)}</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wide text-base-content/50">License</dt>
+                <dd>{project.oshwlab.license || 'Not published'}</dd>
+              </div>
+            </>
+          )}
           <div>
-            <dt class="text-xs uppercase tracking-wide text-base-content/50">Created</dt>
-            <dd class="font-mono">{formatOshwlabDate(project.createdAt)}</dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-base-content/50">Updated</dt>
-            <dd class="font-mono">{formatOshwlabDate(project.updatedAt)}</dd>
-          </div>
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-base-content/50">License</dt>
-            <dd>{project.oshwlab.license || 'Not published'}</dd>
+            <dt class="text-xs uppercase tracking-wide text-base-content/50">Source</dt>
+            <dd class="flex flex-wrap gap-3">
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener" class="link link-primary">GitHub</a>
+              )}
+              {project.oshwlabUrl && (
+                <a href={project.oshwlabUrl} target="_blank" rel="noopener" class="link link-primary">OSHWLab</a>
+              )}
+            </dd>
           </div>
         </dl>
       )}
-      <a href={project.sourceUrl} target="_blank" rel="noopener" class="btn btn-outline btn-sm mt-5 gap-2">
-        {project.sourceKind === 'github' ? 'Source repository' : 'OSHWLab project'}
-      </a>
     </div>
 
     <h2 class="text-2xl font-bold mb-4 max-w-5xl mx-auto" style="font-family: 'Belanosima', sans-serif;">Description</h2>
