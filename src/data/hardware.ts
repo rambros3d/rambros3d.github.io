@@ -22,10 +22,12 @@ export type HardwareProjectEntry = HardwareProjectBase & (
 export const hardwareProjects: HardwareProjectEntry[] = [
   {
     link: 'https://github.com/rambros3d/FishyServo/blob/main/README.md',
+    project_id: 'fishyservo',
     project_name: 'FishyServo',
   },
   {
     link: 'https://github.com/rambros3d/Miniata/blob/main/README.md',
+    project_id: 'miniata',
     project_name: 'Miniata',
     oshwlab: 'https://oshwlab.com/shreeramlive/project_argqnhvk',
   },
@@ -55,7 +57,7 @@ export const hardwareProjects: HardwareProjectEntry[] = [
     oshwlab: 'https://oshwlab.com/shreeramlive/mikro-rc',
   },
   {
-    project_id: 'tiny-s2_copy_copy',
+    project_id: 'tiny-s2',
     project_name: 'express S2 - Mini ESP32S2 board',
     oshwlab: 'https://oshwlab.com/shreeramlive/tiny-s2_copy_copy',
   },

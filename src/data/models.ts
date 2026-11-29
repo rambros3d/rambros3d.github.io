@@ -9,13 +9,16 @@ interface ModelBase {
   thumbnail?: string;
   /** Overrides the source description HTML. */
   description?: string;
+  /** Optional Cults3D project URL. */
+  cults3d?: string;
 }
 
 /** A model needs at least one source URL. Printables is preferred for content. */
 export type ModelEntry = ModelBase & (
-  | { printables: string; makerworld?: string; thingiverse?: string }
-  | { printables?: undefined; makerworld: string; thingiverse?: string }
-  | { printables?: undefined; makerworld?: undefined; thingiverse: string }
+  | { printables: string; makerworld?: string; thingiverse?: string; cults3d?: string }
+  | { printables?: undefined; makerworld: string; thingiverse?: string; cults3d?: string }
+  | { printables?: undefined; makerworld?: undefined; thingiverse: string; cults3d?: string }
+  | { printables?: undefined; makerworld?: undefined; thingiverse?: undefined; cults3d: string }
 );
 
 /** Single source of truth for the models portfolio. */

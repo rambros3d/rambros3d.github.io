@@ -11,11 +11,6 @@ export async function getStaticPaths() {
 }
 
 const { model } = Astro.props;
-const sources = [
-  { label: 'Printables', url: model.printables },
-  { label: 'MakerWorld', url: model.makerworld },
-  { label: 'Thingiverse', url: model.thingiverse },
-].filter((source) => Boolean(source.url));
 ---
 
 <LandingLayout
@@ -42,23 +37,16 @@ const sources = [
             <dd class="font-mono">{formatModelDate(model.updatedAt)}</dd>
           </div>
         )}
-        {model.license && (
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-base-content/50">License</dt>
-            <dd>{model.license}</dd>
-          </div>
-        )}
-        {sources.length > 0 && (
-          <div>
-            <dt class="text-xs uppercase tracking-wide text-base-content/50">Source</dt>
-            <dd class="flex flex-wrap gap-3">
-              {sources.map((source) => (
-                <a href={source.url} target="_blank" rel="noopener" class="link link-primary">{source.label}</a>
-              ))}
-            </dd>
-          </div>
-        )}
       </dl>
+      {model.images.length > 0 && (
+        <div class="models-gallery mt-6">
+          {model.images.map((image) => (
+            <figure>
+              <img src={image} alt={model.model_name} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      )}
     </div>
 
     <h2 class="text-2xl font-bold mb-4 max-w-5xl mx-auto" style="font-family: 'Belanosima', sans-serif;">Description</h2>
@@ -122,17 +110,17 @@ const sources = [
     text-align: left;
     vertical-align: top;
   }
-  .models-readme .models-gallery {
+  .models-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     margin: 1.25em 0;
   }
   @media (min-width: 768px) {
-    .models-readme .models-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .models-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .models-readme .models-gallery figure { margin: 0; }
-  .models-readme .models-gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+  .models-gallery figure { margin: 0; }
+  .models-gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; border-radius: 0.5rem; }
   .models-lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }
   .models-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin-top: 0.5rem; }
 </style>
@@ -142,7 +130,7 @@ const sources = [
   const lightboxImage = document.getElementById('models-lightbox-image') as HTMLImageElement | null;
   const closeButton = document.getElementById('models-lightbox-close');
   if (lightbox && lightboxImage && closeButton) {
-    document.querySelectorAll<HTMLImageElement>('.models-readme img').forEach((image) => {
+    document.querySelectorAll<HTMLImageElement>('.models-gallery img, .models-readme img').forEach((image) => {
       image.tabIndex = 0;
       const open = () => {
         lightboxImage.src = image.src;

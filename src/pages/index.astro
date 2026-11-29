@@ -6,6 +6,20 @@ import { loadModels } from '../lib/models.ts';
 
 const projects = await loadHardwareProjects();
 const models = await loadModels();
+
+const popularHardwareIds = [
+  'fishyservo',
+  'miniata',
+  'nano-8316-motor-driver',
+  'basic-led-blinky',
+  'tracklink-v3',
+  'mikro-v2',
+  'rambros-carousel',
+  'rambros-jelly',
+];
+const popularHardware = popularHardwareIds
+  .map((id) => projects.find((project) => project.project_id === id))
+  .filter((project): project is (typeof projects)[number] => project !== undefined);
 ---
 
 <LandingLayout title="RamBros 3D - 3D Printable Scale Models" description="Dragon R1 RC car, X470 hydraulic excavator, model railway, and open source 3D printable scale models by RamBros." docsLink="/home/">
@@ -91,7 +105,7 @@ const models = await loadModels();
 			<h2 class="text-3xl md:text-4xl font-bold" style="font-family: 'Belanosima', sans-serif;">Popular Hardware</h2>
 		</div>
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-			{projects.map((project) => (
+			{popularHardware.map((project) => (
 				<ProjectCard
 					href={`/hardware/${project.project_id}`}
 					project_name={project.project_name}

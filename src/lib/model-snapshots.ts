@@ -1,16 +1,18 @@
 import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { models } from '../data/models.ts';
 import type { FetchLike } from './models.ts';
-import { loadPrintablesPrint } from './models.ts';
+import { fetchCults3dCreation, loadModelEntries, loadPrintablesPrint } from './models.ts';
 
-/** Committed raw Printables payload. Rendered HTML is never stored. */
+type RawObject = Record<string, unknown>;
+
+/** Committed raw source payloads. Rendered HTML is never stored. */
 export interface ModelSnapshotData {
   fetchedAt: string;
   url: string;
-  print: Record<string, unknown>;
+  print?: RawObject;
+  cults3d?: RawObject;
+  cults3dUrl?: string;
 }
 
 export interface ModelSnapshotResult extends ModelSnapshotData {
@@ -22,7 +24,9 @@ export interface RefreshOptions {
   fetchedAt?: string;
 }
 
-const DEFAULT_SNAPSHOT_DIR = fileURLToPath(new URL('../data/model-snapshots/', import.meta.url));
+// During Astro prerendering this module runs from dist/.prerender, so anchor
+// snapshot reads and writes to the repository root instead of import.meta.url.
+const DEFAULT_SNAPSHOT_DIR = path.resolve(process.cwd(), 'src/data/model-snapshots');
 
 function validateId(model_id: string): void {
   if (!/^[\w.-]+$/.test(model_id)) {
@@ -52,8 +56,11 @@ export async function loadModelSnapshot(
   try {
     const raw = await fs.readFile(modelSnapshotPath(model_id, outputDir), 'utf8');
     const data = JSON.parse(raw) as ModelSnapshotData;
-    if (!data.print || typeof data.print !== 'object' || typeof data.fetchedAt !== 'string') {
-      throw new Error('snapshot is missing print data or fetchedAt');
+    if (typeof data.fetchedAt !== 'string') {
+      throw new Error('snapshot is missing fetchedAt');
+    }
+    if (!data.print && !data.cults3d) {
+      throw new Error('snapshot has no source payload');
     }
     return {
       ...data,
@@ -67,7 +74,7 @@ export async function loadModelSnapshot(
   }
 }
 
-/** Fetch each live Printables model and rewrite its raw snapshot file. */
+/** Refresh raw snapshots for every registered or discovered model. */
 export async function refreshModelsSnapshots(
   fetchImpl: FetchLike,
   options: RefreshOptions = {},
@@ -75,23 +82,27 @@ export async function refreshModelsSnapshots(
   const outputDir = options.outputDir ?? DEFAULT_SNAPSHOT_DIR;
   const written: string[] = [];
   await fs.mkdir(outputDir, { recursive: true });
+  const entries = await loadModelEntries(fetchImpl);
 
-  for (const entry of models) {
-    if (!entry.printables) {
-      console.warn(`[models] Snapshot refresh skipped for ${entry.model_name}: no Printables URL.`);
+  for (const entry of entries) {
+    const print = entry.printables ? await loadPrintablesPrint(entry.printables, fetchImpl) : null;
+    const cults = entry.cults3d ? await fetchCults3dCreation(entry.cults3d, fetchImpl) : null;
+    if (!print && !cults) {
+      console.warn(`[models] Snapshot refresh skipped for ${entry.model_id}: no live source available.`);
       continue;
     }
-    const print = await loadPrintablesPrint(entry.printables, fetchImpl);
-    if (!print) {
-      console.warn(`[models] Snapshot refresh skipped for ${entry.model_id}: live source unavailable.`);
-      continue;
-    }
-    const target = modelSnapshotPath(entry.model_id, outputDir);
+
     const snapshot: ModelSnapshotData = {
       fetchedAt: options.fetchedAt ?? new Date().toISOString(),
-      url: entry.printables,
-      print,
+      url: entry.printables || entry.cults3d || '',
     };
+    if (print) snapshot.print = print;
+    if (cults) {
+      snapshot.cults3d = cults;
+      snapshot.cults3dUrl = entry.cults3d;
+    }
+
+    const target = modelSnapshotPath(entry.model_id, outputDir);
     await fs.writeFile(target, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
     written.push(target);
   }

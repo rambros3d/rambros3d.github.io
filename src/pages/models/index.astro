@@ -4,6 +4,21 @@ import LandingLayout from '../../layouts/LandingLayout.astro';
 import { loadModels } from '../../lib/models.ts';
 
 const models = await loadModels();
+
+const rcModelIds = new Set([
+  'dragon-r1-open-source-rc-car',
+  'g-wagon-3d-printed-4x4-rc-car-body',
+  'g-wagon-3d-printed-4x4-rc-car-chassis',
+]);
+
+function categoryFor(model: (typeof models)[number]): string {
+  const id = model.model_id.toLowerCase();
+  const name = model.model_name.toLowerCase();
+  if (rcModelIds.has(id) || id.includes('x470') || name.includes('x470')) return 'rc';
+  if (id.includes('dragon-railway') || name.includes('dragon railway')) return 'railway';
+  if (id.includes('dragon-auto') || name.includes('dragon auto')) return 'trucks';
+  return 'others';
+}
 ---
 
 <LandingLayout
@@ -25,6 +40,24 @@ const models = await loadModels();
 					<span class="block mb-1 text-base-content/60">Search models</span>
 					<input id="models-search" type="search" placeholder="Name, summary or id" autocomplete="off" class="input input-bordered w-full" />
 				</label>
+				<label class="text-sm sm:w-48">
+					<span class="block mb-1 text-base-content/60">Filter</span>
+					<select id="models-filter" class="select select-bordered w-full">
+						<option value="all">All</option>
+						<option value="rc">RC models</option>
+						<option value="railway">Dragon Railway</option>
+						<option value="trucks">Dragon Trucks</option>
+						<option value="others">Others</option>
+					</select>
+				</label>
+				<label class="text-sm sm:w-40">
+					<span class="block mb-1 text-base-content/60">Type</span>
+					<select id="models-type" class="select select-bordered w-full">
+						<option value="all">All</option>
+						<option value="free">Free</option>
+						<option value="supporter">Supporter</option>
+					</select>
+				</label>
 				<label class="text-sm sm:w-64">
 					<span class="block mb-1 text-base-content/60">Sort by</span>
 					<select id="models-sort" class="select select-bordered w-full">
@@ -44,6 +77,8 @@ const models = await loadModels();
 						project_id={model.model_id}
 						createdAt={model.createdAt}
 						updatedAt={model.updatedAt}
+						category={categoryFor(model)}
+						access={model.access}
 					/>
 				))}
 			</div>
@@ -59,18 +94,29 @@ const models = await loadModels();
 	(() => {
 		const grid = document.getElementById('models-grid');
 		const search = document.getElementById('models-search');
+		const filter = document.getElementById('models-filter');
+		const typeFilter = document.getElementById('models-type');
 		const sort = document.getElementById('models-sort');
 		const empty = document.getElementById('models-no-match');
-		if (!grid || !search || !sort || !empty) return;
+		if (!grid || !search || !filter || !typeFilter || !sort || !empty) return;
 		const cards = Array.from(grid.querySelectorAll('[data-project-name]'));
 
 		/* models-order-start */
-		function modelsOrder(items, query, sortKey) {
+		function modelsOrder(items, query, sortKey, categoryKey, typeKey) {
 			const needle = String(query || '').trim().toLowerCase();
-			const matching = items.filter((item) => {
+			let matching = items.filter((item) => {
 				const fields = [item.dataset.projectName, item.dataset.summary, item.dataset.projectId];
 				return fields.some((value) => String(value || '').toLowerCase().includes(needle));
 			});
+			if (categoryKey !== 'all') {
+				matching = matching.filter((item) => item.dataset.category === categoryKey);
+			}
+			if (typeKey && typeKey !== 'all') {
+				matching = matching.filter((item) => item.dataset.access === typeKey);
+			}
+			if (typeKey && typeKey !== 'all') {
+				matching = matching.filter((item) => item.dataset.access === typeKey);
+			}
 			const dateKey = sortKey === 'created' ? 'created' : 'updated';
 			const dateOf = (item) => {
 				const value = item.dataset[dateKey];
@@ -90,7 +136,7 @@ const models = await loadModels();
 		/* models-order-end */
 
 		function apply() {
-			const visible = modelsOrder(cards, search.value, sort.value);
+			const visible = modelsOrder(cards, search.value, sort.value, filter.value, typeFilter.value);
 			const visibleSet = new Set(visible);
 			for (const card of cards) card.hidden = !visibleSet.has(card);
 			empty.hidden = visible.length > 0;
@@ -100,6 +146,8 @@ const models = await loadModels();
 			grid.appendChild(fragment);
 		}
 		search.addEventListener('input', apply);
+		filter.addEventListener('change', apply);
+		typeFilter.addEventListener('change', apply);
 		sort.addEventListener('change', apply);
 		apply();
 	})();

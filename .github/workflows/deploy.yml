@@ -20,6 +20,8 @@ jobs:
       - uses: withastro/action@v6
         env:
           GITHUB_TOKEN: ${{ secrets.HARDWARE_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          CULTS3D_USERNAME: ${{ secrets.CULTS3D_USERNAME }}
+          CULTS3D_API_KEY: ${{ secrets.CULTS3D_API_KEY }}
 
   deploy:
     needs: build

@@ -23,7 +23,7 @@ The site SHALL provide a listing at `/hardware/` showing every registered PCB pr
 Each registered project SHALL have a detail page at `/hardware/{project_id}` derived from its source URLs, showing its project_name, summary and description.
 
 #### Scenario: User opens a known project
-- **WHEN** a user navigates to `/hardware/Miniata`
+- **WHEN** a user navigates to `/hardware/miniata`
 - **THEN** the page displays the Miniata project_name, summary and description
 
 #### Scenario: User opens an unknown project
@@ -75,7 +75,7 @@ A detail page SHALL render documentation from the GitHub README when one is avai
 Inline and display mathematical notation in rendered documentation SHALL be displayed as typeset mathematics on the detail page.
 
 #### Scenario: User views documentation containing equations
-- **WHEN** a user opens `/hardware/Miniata` and scrolls to a specification containing an equation
+- **WHEN** a user opens `/hardware/miniata` and scrolls to a specification containing an equation
 - **THEN** the equation is displayed as formatted mathematical notation and remains legible without client-side math rendering
 
 ### Requirement: Mermaid diagram rendering
@@ -83,7 +83,7 @@ Inline and display mathematical notation in rendered documentation SHALL be disp
 Fenced Mermaid blocks in rendered documentation SHALL be displayed as rendered diagrams on the detail page, using colors appropriate to the active site theme.
 
 #### Scenario: User views an architecture diagram
-- **WHEN** a user opens `/hardware/FishyServo` and scrolls to a Mermaid architecture block
+- **WHEN** a user opens `/hardware/fishyservo` and scrolls to a Mermaid architecture block
 - **THEN** a rendered flowchart diagram is displayed instead of raw Mermaid source text
 
 #### Scenario: Dark theme
