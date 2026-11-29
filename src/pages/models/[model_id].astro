@@ -39,12 +39,19 @@ const { model } = Astro.props;
         )}
       </dl>
       {model.images.length > 0 && (
-        <div class="models-gallery mt-6">
-          {model.images.map((image) => (
-            <figure>
-              <img src={image} alt={model.model_name} loading="lazy" />
-            </figure>
-          ))}
+        <div class="model-photos mt-6">
+          <button type="button" class="model-photo-hero" data-photo-index="0" data-photo-src={model.images[0]} data-photo-alt={model.model_name} aria-label={`Open photo 1 of ${model.images.length}`}>
+            <img src={model.images[0]} alt={model.model_name} loading="lazy" />
+          </button>
+          {model.images.length > 1 && (
+            <div class="model-photo-thumbs" aria-label="Model photos">
+              {model.images.map((image, index) => (
+                <button type="button" class="model-photo-thumb" data-photo-index={index} data-photo-src={image} data-photo-alt={model.model_name} aria-label={`Open photo ${index + 1} of ${model.images.length}`} aria-current={index === 0 ? 'true' : undefined}>
+                  <img src={image} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -53,11 +60,17 @@ const { model } = Astro.props;
     <div class="models-readme mx-auto max-w-5xl bg-base-200 rounded-2xl border border-base-content/5 p-6 md:p-10" set:html={model.description}></div>
   </article>
 
-  <dialog id="models-lightbox" class="models-lightbox bg-base-200 text-base-content rounded-2xl p-4 w-11/12 max-w-5xl" aria-label="Image preview">
-    <div class="flex justify-end">
+  <dialog id="models-lightbox" class="models-lightbox bg-base-200 text-base-content rounded-2xl p-4 w-11/12 max-w-5xl" aria-label="Photo viewer">
+    <div class="flex items-center justify-between gap-3 mb-3">
+      <span id="models-lightbox-counter" class="text-sm text-base-content/60"></span>
       <button type="button" id="models-lightbox-close" class="btn btn-sm btn-outline">Close</button>
     </div>
-    <img id="models-lightbox-image" alt="" />
+    <div class="flex items-center justify-center gap-3">
+      <button type="button" id="models-lightbox-prev" class="btn btn-circle btn-sm" aria-label="Previous photo">&#8249;</button>
+      <img id="models-lightbox-image" class="max-h-[75vh] max-w-full rounded-xl" alt="" />
+      <button type="button" id="models-lightbox-next" class="btn btn-circle btn-sm" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div id="models-lightbox-thumbs" class="flex flex-wrap justify-center gap-2 mt-4"></div>
   </dialog>
 </LandingLayout>
 
@@ -121,6 +134,28 @@ const { model } = Astro.props;
   }
   .models-gallery figure { margin: 0; }
   .models-gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; border-radius: 0.5rem; }
+  .model-photos { display: grid; gap: 0.75rem; }
+  .model-photo-hero {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--color-base-300, #444) 40%, transparent);
+    cursor: zoom-in;
+  }
+  .model-photo-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .model-photo-thumbs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+  .model-photo-thumb {
+    flex: 0 0 5rem;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .model-photo-thumb[aria-current='true'] { border-color: var(--color-primary, #4b9fff); }
+  .model-photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .models-lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }
   .models-lightbox img { display: block; max-width: 100%; max-height: 80vh; margin-top: 0.5rem; }
 </style>
@@ -128,15 +163,66 @@ const { model } = Astro.props;
 <script>
   const lightbox = document.getElementById('models-lightbox') as HTMLDialogElement | null;
   const lightboxImage = document.getElementById('models-lightbox-image') as HTMLImageElement | null;
+  const counter = document.getElementById('models-lightbox-counter');
   const closeButton = document.getElementById('models-lightbox-close');
-  if (lightbox && lightboxImage && closeButton) {
+  const prevButton = document.getElementById('models-lightbox-prev') as HTMLButtonElement | null;
+  const nextButton = document.getElementById('models-lightbox-next') as HTMLButtonElement | null;
+  const thumbs = document.getElementById('models-lightbox-thumbs');
+
+  if (lightbox && lightboxImage && counter && closeButton && prevButton && nextButton && thumbs) {
+    let photos: { src: string; alt: string }[] = [];
+    let current = 0;
+
+    function show(index: number): void {
+      current = (index + photos.length) % photos.length;
+      const photo = photos[current];
+      lightboxImage!.src = photo.src;
+      lightboxImage!.alt = photo.alt;
+      counter!.textContent = `${current + 1} / ${photos.length}`;
+      thumbs!.querySelectorAll('button').forEach((button, position) => {
+        button.setAttribute('aria-current', position === current ? 'true' : 'false');
+      });
+      if (!lightbox!.open) lightbox!.showModal();
+    }
+
+    function openPhotos(list: { src: string; alt: string }[], start: number): void {
+      photos = list;
+      thumbs!.replaceChildren();
+      const multiple = photos.length > 1;
+      prevButton!.hidden = !multiple;
+      nextButton!.hidden = !multiple;
+      thumbs!.hidden = !multiple;
+      photos.forEach((photo, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'w-16 aspect-[3/2] overflow-hidden rounded border-2 border-transparent';
+        button.setAttribute('aria-label', `Photo ${index + 1}`);
+        button.setAttribute('aria-current', index === start ? 'true' : 'false');
+        const thumb = document.createElement('img');
+        thumb.src = photo.src;
+        thumb.alt = '';
+        thumb.className = 'w-full h-full object-cover';
+        button.appendChild(thumb);
+        button.addEventListener('click', () => show(index));
+        thumbs!.appendChild(button);
+      });
+      show(start);
+    }
+
+    const photoButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.model-photo-hero, .model-photo-thumb'));
+    photoButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const list = photoButtons.map((item) => ({
+          src: item.dataset.photoSrc || item.querySelector('img')?.src || '',
+          alt: item.dataset.photoAlt || '',
+        }));
+        openPhotos(list, Number(button.dataset.photoIndex || 0));
+      });
+    });
+
     document.querySelectorAll<HTMLImageElement>('.models-gallery img, .models-readme img').forEach((image) => {
       image.tabIndex = 0;
-      const open = () => {
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
-        lightbox.showModal();
-      };
+      const open = () => openPhotos([{ src: image.src, alt: image.alt }], 0);
       image.addEventListener('click', open);
       image.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -145,13 +231,17 @@ const { model } = Astro.props;
         }
       });
     });
+
+    prevButton.addEventListener('click', () => show(current - 1));
+    nextButton.addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
     closeButton.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) {
-        lightbox.close();
-      }
+      if (event.target === lightbox) lightbox.close();
     });
-    lightbox.addEventListener('cancel', () => lightboxImage.removeAttribute('src'));
     lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
   }
 </script>
