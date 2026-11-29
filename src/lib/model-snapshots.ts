@@ -2,7 +2,7 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { FetchLike } from './models.ts';
-import { fetchCults3dCreation, loadModelEntries, loadPrintablesPrint } from './models.ts';
+import { cachedCults3dCreation, fetchCults3dCreation, loadModelEntries, loadPrintablesPrint } from './models.ts';
 
 type RawObject = Record<string, unknown>;
 
@@ -86,7 +86,7 @@ export async function refreshModelsSnapshots(
 
   for (const entry of entries) {
     const print = entry.printables ? await loadPrintablesPrint(entry.printables, fetchImpl) : null;
-    const cults = entry.cults3d ? await fetchCults3dCreation(entry.cults3d, fetchImpl) : null;
+    const cults = entry.cults3d ? (cachedCults3dCreation(entry.cults3d) ?? await fetchCults3dCreation(entry.cults3d, fetchImpl)) : null;
     if (!print && !cults) {
       console.warn(`[models] Snapshot refresh skipped for ${entry.model_id}: no live source available.`);
       continue;

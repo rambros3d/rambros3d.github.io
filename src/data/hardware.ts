@@ -7,6 +7,8 @@ interface HardwareProjectBase {
   summary?: string;
   /** Overrides the GitHub README image and OSHWLab thumbnail. */
   thumbnail?: string;
+  /** Optional store URL; displays a Buy Now button on the detail page. */
+  store?: string;
 }
 
 /**

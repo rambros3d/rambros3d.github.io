@@ -41,6 +41,7 @@ export interface ResolvedHardwareProject {
   createdAt: string;
   /** Later of OSHWLab publish time and GitHub pushed_at. */
   updatedAt: string;
+  store?: string;
   link?: string;
   oshwlabUrl?: string;
   githubUrl?: string;
@@ -699,6 +700,7 @@ export async function resolveHardwareProject(
 
   return {
     project_name: entry.project_name,
+    store: entry.store,
     link: entry.link,
     oshwlabUrl: oshwlabUrl || undefined,
     githubUrl: source?.githubUrl,

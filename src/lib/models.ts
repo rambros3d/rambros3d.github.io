@@ -33,7 +33,7 @@ type RawObject = Record<string, unknown>;
 const USER_AGENT = 'rambros3d-models-portfolio/1.0';
 const GALLERY_CLASS = 'models-gallery';
 const CULTS3D_ENDPOINT = 'https://cults3d.com/graphql';
-const CULTS3D_QUERY = 'query { user(nick: "RamBros") { creationsCount creations(limit: 100) { name(locale: EN) slug url(locale: EN) illustrationImageUrl publishedAt updatedAt license { spdxId } likesCount downloadsCount price(currency: EUR) { value } openPriced } } }';
+const CULTS3D_QUERY = 'query { user(nick: "RamBros") { creationsCount creations(limit: 100) { name(locale: EN) slug url(locale: EN) description(locale: EN) illustrationImageUrl illustrations { imageUrl } publishedAt updatedAt license { spdxId } likesCount downloadsCount price(currency: EUR) { value } openPriced } } }';
 
 function asText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
@@ -102,11 +102,23 @@ export function cults3dSlug(url: string): string {
   }
 }
 
+const cults3dBySlug = new Map<string, RawObject>();
+
 /** Fetch all RamBros Cults3D creations with one batched query. */
 export async function fetchCults3dCreations(fetchImpl: FetchLike = fetch): Promise<RawObject[]> {
   const data = await postCults3d(CULTS3D_QUERY, fetchImpl);
   const creations = nested(nested(data, 'user'), 'creations');
-  return Array.isArray(creations) ? (creations as RawObject[]) : [];
+  const list = Array.isArray(creations) ? (creations as RawObject[]) : [];
+  for (const creation of list) {
+    const slug = asText(creation.slug);
+    if (slug) cults3dBySlug.set(slug, creation);
+  }
+  return list;
+}
+
+/** Reuse the batched discovery payload instead of issuing per-model API calls. */
+export function cachedCults3dCreation(url: string): RawObject | null {
+  return cults3dBySlug.get(cults3dSlug(url)) ?? null;
 }
 
 /** Fetch a single Cults3D creation by slug from its canonical URL. */
@@ -298,7 +310,7 @@ export async function resolveModel(
   const printables = entry.printables?.trim() || '';
   const cults3d = entry.cults3d?.trim() || '';
   let printRaw: RawObject | null = printables ? await loadPrintablesPrint(printables, fetchImpl) : null;
-  let cultRaw: RawObject | null = cults3d ? await fetchCults3dCreation(cults3d, fetchImpl) : null;
+  let cultRaw: RawObject | null = cults3d ? (cachedCults3dCreation(cults3d) ?? await fetchCults3dCreation(cults3d, fetchImpl)) : null;
   let fetchedAt: string | undefined;
 
   if (!printRaw && !cultRaw && (printables || cults3d)) {

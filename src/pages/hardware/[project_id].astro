@@ -56,6 +56,9 @@ const { project } = Astro.props;
           </div>
         </dl>
       )}
+      {project.store && (
+        <a href={project.store} target="_blank" rel="noopener" class="btn btn-primary mt-5">Buy Now</a>
+      )}
     </div>
 
     <h2 class="text-2xl font-bold mb-4 max-w-5xl mx-auto" style="font-family: 'Belanosima', sans-serif;">Description</h2>
