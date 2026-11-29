@@ -42,6 +42,7 @@ export const hardwareProjects: HardwareProjectEntry[] = [
     project_id: 'nano-8316-motor-driver',
     project_name: 'MicroSpora - SimpleFOC',
     oshwlab: 'https://oshwlab.com/rambros/nano-8316-motor-driver',
+    store: 'https://www.makerfabs.com/simplefoc-microspora.html',
   },
   {
     project_id: 'dragon-railway-s3',
@@ -117,6 +118,7 @@ export const hardwareProjects: HardwareProjectEntry[] = [
     project_id: 'tracklink-v3',
     project_name: 'TrackLink V3 - Mini Control Board for RC Models',
     oshwlab: 'https://oshwlab.com/shreeramlive/tracklink-v3',
+    store: 'https://www.elecrow.com/tracklink-v3-dragon-railway.html',
   },
   {
     project_id: 'bio-vans',
